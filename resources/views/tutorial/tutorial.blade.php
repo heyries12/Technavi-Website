@@ -1,0 +1,425 @@
+@extends('layouts.home')
+
+@section('page-content')
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+
+<style>
+    .font-modern {
+        font-family: 'Montserrat', sans-serif;
+    }
+
+    .video-card {
+        background: rgba(30, 41, 59, 0.6);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .video-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 40px rgba(59, 130, 246, 0.3);
+        border-color: rgba(59, 130, 246, 0.3);
+    }
+
+    .video-card.expanded {
+        transform: scale(1.05);
+        z-index: 50;
+        border: 2px solid rgba(59, 130, 246, 0.8);
+        box-shadow: 0 0 60px rgba(59, 130, 246, 0.5);
+    }
+
+    .video-thumbnail {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        transition: transform 0.4s ease;
+    }
+
+    .video-card:hover .video-thumbnail {
+        transform: scale(1.1);
+    }
+
+    .video-card.expanded .video-thumbnail {
+        transform: scale(1.15);
+    }
+
+    .video-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, transparent 60%);
+        z-index: 10;
+        pointer-events: none;
+    }
+
+    .play-icon {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 60px;
+        height: 60px;
+        background: rgba(59, 130, 246, 0.9);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        z-index: 20;
+        pointer-events: none;
+    }
+
+    .video-card:hover .play-icon {
+        opacity: 1;
+    }
+
+    .video-card.expanded .play-icon {
+        opacity: 1;
+        animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+        0%, 100% {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 0.9;
+        }
+        50% {
+            transform: translate(-50%, -50%) scale(1.1);
+            opacity: 1;
+        }
+    }
+
+    .section-divider {
+        height: 2px;
+        background: linear-gradient(to right, transparent, rgba(59, 130, 246, 0.5), transparent);
+        margin: 60px 0;
+    }
+
+    .scroll-indicator {
+        animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+        0%, 100% {
+            transform: translateY(0);
+        }
+        50% {
+            transform: translateY(-10px);
+        }
+    }
+
+    .grid-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 2rem;
+        margin-bottom: 3rem;
+    }
+
+    @media (max-width: 768px) {
+        .grid-container {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    /* Modal Styles */
+    .video-modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 9999;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+    }
+
+    .video-modal.active {
+        display: flex;
+    }
+
+    .modal-backdrop {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.9);
+        backdrop-filter: blur(8px);
+    }
+
+    .modal-content {
+        position: relative;
+        width: 100%;
+        max-width: 1200px;
+        aspect-ratio: 16/9;
+        background: #000;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.8);
+        animation: modalFadeIn 0.3s ease-out;
+    }
+
+    @keyframes modalFadeIn {
+        from {
+            opacity: 0;
+            transform: scale(0.95) translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+    }
+
+    .modal-close {
+        position: absolute;
+        top: -45px;
+        right: 0;
+        width: 40px;
+        height: 40px;
+        background: rgba(255, 255, 255, 0.1);
+        border: 2px solid rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        z-index: 10001;
+    }
+
+    .modal-close:hover {
+        background: rgba(239, 68, 68, 0.9);
+        border-color: rgba(239, 68, 68, 1);
+        transform: rotate(90deg);
+    }
+
+    .modal-close i {
+        color: white;
+        font-size: 20px;
+    }
+
+    .video-iframe {
+        width: 100%;
+        height: 100%;
+        border: none;
+    }
+
+    @media (max-width: 768px) {
+        .modal-content {
+            max-width: 100%;
+            border-radius: 8px;
+        }
+        
+        .modal-close {
+            top: -50px;
+            width: 36px;
+            height: 36px;
+        }
+    }
+</style>
+
+<div class="w-full max-w-7xl mx-auto px-4 py-8 pb-24">
+    
+    <!-- Page Header -->
+    <div class="text-center mb-12 animate-slide-up">
+        <div class="flex items-center justify-center gap-4 mb-4">
+            <div class="w-16 h-16 bg-gradient-to-br from-cyan-400 to-blue-600 rounded-2xl flex items-center justify-center shadow-lg shadow-cyan-500/30 transform -rotate-12">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M5 21L19 12L5 3V21Z" fill="white" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <h1 class="text-5xl md:text-7xl font-extrabold text-white tracking-tight font-modern">
+                VIDEO TUTORIALS
+            </h1>
+        </div>
+        <p class="text-lg md:text-xl text-cyan-400 font-bold tracking-wider font-modern">
+            Learn PC Building & Hardware Fundamentals
+        </p>
+        <div class="mt-6 inline-block px-6 py-3 bg-blue-500/20 rounded-full border border-blue-500/30 backdrop-blur-sm">
+            <p class="text-sm text-white/80 font-medium">
+                <i class="fa-solid fa-info-circle mr-2 text-cyan-400"></i>
+                Click any video to watch in full screen
+            </p>
+        </div>
+    </div>
+
+    <!-- First Section: 12 Videos -->
+    <div class="mb-12">
+        <h2 class="text-3xl font-bold text-white mb-6 tracking-wide font-modern uppercase">
+            <span class="text-cyan-400">Essential</span> Hardware Guides
+        </h2>
+        <div class="h-0.5 w-full bg-gradient-to-r from-cyan-500/50 via-blue-500/50 to-transparent mb-8"></div>
+        
+        <div class="grid-container" id="section1">
+            @foreach($videos as $video)
+                @if($video['section'] == 1)
+                <div class="video-card rounded-2xl group"
+                     data-video-id="{{ $video['id'] }}"
+                     onclick="openVideoModal('{{ $video['id'] }}')">
+                    
+                    <div class="relative overflow-hidden">
+                        <img src="{{ isset($video['custom_thumbnail']) ? $video['custom_thumbnail'] : 'https://img.youtube.com/vi/' . $video['id'] . '/maxresdefault.jpg' }}"
+                             alt="{{ $video['title'] }}"
+                             class="video-thumbnail"
+                             loading="lazy">
+                        <div class="video-overlay"></div>
+                        <div class="play-icon">
+                            <i class="fa-solid fa-play text-white text-2xl ml-1"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="p-5 relative z-20">
+                        <h3 class="text-lg font-bold text-white mb-2 font-modern line-clamp-2">
+                            {{ $video['title'] }}
+                        </h3>
+                        <p class="text-sm text-gray-400 line-clamp-3 leading-relaxed">
+                            {{ $video['description'] }}
+                        </p>
+                        <div class="mt-4 flex items-center gap-2 text-xs text-cyan-400">
+                            <i class="fa-brands fa-youtube"></i>
+                            <span class="font-semibold">YouTube Tutorial</span>
+                        </div>
+                    </div>
+                </div>
+                @endif
+            @endforeach
+        </div>
+    </div>
+
+    <!-- Section Divider with Scroll Indicator -->
+    <div class="section-divider relative">
+        <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-2 scroll-indicator">
+            <div class="w-12 h-12 bg-gradient-to-br from-cyan-400 to-blue-600 rounded-full flex items-center justify-center shadow-lg">
+                <i class="fa-solid fa-chevron-down text-white text-xl"></i>
+            </div>
+            <span class="text-sm text-cyan-400 font-bold tracking-wider font-modern">MORE BELOW</span>
+        </div>
+    </div>
+
+    <!-- Second Section: 8 Videos (appears on scroll) -->
+    <div class="mb-12" id="section2Container">
+        <h2 class="text-3xl font-bold text-white mb-6 tracking-wide font-modern uppercase">
+            <span class="text-cyan-400">Advanced</span> Components & Peripherals
+        </h2>
+        <div class="h-0.5 w-full bg-gradient-to-r from-blue-500/50 via-cyan-500/50 to-transparent mb-8"></div>
+        
+        <div class="grid-container" id="section2">
+            @foreach($videos as $video)
+                @if($video['section'] == 2)
+                <div class="video-card rounded-2xl group"
+                     data-video-id="{{ $video['id'] }}"
+                     onclick="openVideoModal('{{ $video['id'] }}')">
+                    
+                    <div class="relative overflow-hidden">
+                        <img src="{{ isset($video['custom_thumbnail']) ? $video['custom_thumbnail'] : 'https://img.youtube.com/vi/' . $video['id'] . '/maxresdefault.jpg' }}"
+                             alt="{{ $video['title'] }}"
+                             class="video-thumbnail"
+                             loading="lazy">
+                        <div class="video-overlay"></div>
+                        <div class="play-icon">
+                            <i class="fa-solid fa-play text-white text-2xl ml-1"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="p-5 relative z-20">
+                        <h3 class="text-lg font-bold text-white mb-2 font-modern line-clamp-2">
+                            {{ $video['title'] }}
+                        </h3>
+                        <p class="text-sm text-gray-400 line-clamp-3 leading-relaxed">
+                            {{ $video['description'] }}
+                        </p>
+                        <div class="mt-4 flex items-center gap-2 text-xs text-cyan-400">
+                            <i class="fa-brands fa-youtube"></i>
+                            <span class="font-semibold">YouTube Tutorial</span>
+                        </div>
+                    </div>
+                </div>
+                @endif
+            @endforeach
+        </div>
+    </div>
+
+    <!-- Footer Message -->
+    <div class="text-center mt-16">
+        <div class="inline-block p-6 bg-gradient-to-r from-blue-500/10 to-cyan-500/10 rounded-2xl border border-blue-500/20 backdrop-blur-sm">
+            <div class="flex items-center justify-center gap-3 text-cyan-400 font-bold tracking-widest font-modern mb-2">
+                <div class="p-2 bg-cyan-400/20 rounded-full">
+                    <i class="fa-solid fa-graduation-cap text-lg"></i>
+                </div>
+                <span class="text-xl">Keep Learning, Keep Building</span>
+            </div>
+            <p class="text-sm text-gray-400 mt-2">Master PC hardware one video at a time</p>
+        </div>
+    </div>
+
+</div>
+
+<!-- Video Modal -->
+<div id="videoModal" class="video-modal">
+    <div class="modal-backdrop" onclick="closeVideoModal()"></div>
+    <div class="modal-content">
+        <button class="modal-close" onclick="closeVideoModal()" aria-label="Close video">
+            <i class="fa-solid fa-times"></i>
+        </button>
+        <iframe id="videoIframe" class="video-iframe" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+</div>
+
+<script>
+    const modal = document.getElementById('videoModal');
+    const iframe = document.getElementById('videoIframe');
+
+    function openVideoModal(videoId) {
+        // Set the iframe source with YouTube embed URL and parameters
+        const embedUrl = `https://www.youtube.com/embed/${videoId}?autoplay=1&controls=1&modestbranding=1&rel=0`;
+        iframe.src = embedUrl;
+        
+        // Show the modal
+        modal.classList.add('active');
+        
+        // Prevent body scrolling when modal is open
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeVideoModal() {
+        // Stop the video by removing the iframe source
+        iframe.src = '';
+        
+        // Hide the modal
+        modal.classList.remove('active');
+        
+        // Restore body scrolling
+        document.body.style.overflow = '';
+    }
+
+    // Close modal on ESC key press
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape' && modal.classList.contains('active')) {
+            closeVideoModal();
+        }
+    });
+
+    // Scroll animation for second section
+    const section2Container = document.getElementById('section2Container');
+    
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('animate-slide-up');
+            }
+        });
+    }, {
+        threshold: 0.1
+    });
+
+    observer.observe(section2Container);
+</script>
+
+@endsection
