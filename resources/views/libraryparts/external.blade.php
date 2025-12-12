@@ -1,12 +1,18 @@
-@extends('layouts.libraryparts')
+@extends('layouts.app')
 
 @section('title', 'External Devices')
 
-@section('content')
+@section('wrapper-class', 'min-h-screen w-full bg-slate-900 relative overflow-hidden flex flex-col')
 
+@section('ambient-lights')
+<div class="ambient-light bg-blue-500 w-[500px] h-[500px] -top-24 -left-24" style="animation-delay: 0s;"></div>
+<div class="ambient-light bg-teal-400 w-[600px] h-[600px] -bottom-24 -right-24" style="animation-delay: 2s;"></div>
+<div class="ambient-light bg-indigo-500 w-[800px] h-[400px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-20"></div>
+@endsection
+
+@push('styles')
 <!-- Google Fonts: Montserrat for Modern Titles -->
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
-
 <style>
     /* Modern Font Class */
     .font-modern {
@@ -84,7 +90,9 @@
         animation: slide-up 0.6s ease-out forwards;
     }
 </style>
+@endpush
 
+@section('content')
 <div class="container mx-auto px-4 pt-24 pb-20 max-w-6xl relative z-30">
 
     <!-- Page Header -->
@@ -125,7 +133,7 @@
             <img id="featuredImage"
                  src=""
                  alt="Featured External Device"
-                 class="relative z-10 w-full max-w-[320px] object-contain drop-shadow-2xl transform hover:scale-105 transition duration-500">
+                 class="relative z-10 w-full max-w-[450px] object-contain drop-shadow-2xl transform hover:scale-105 transition duration-500">
         </div>
 
         <!-- Right: Text Area -->
@@ -181,58 +189,22 @@
     </div>
 
 </div>
+@endsection
 
+@push('scripts')
 <script>
-    const componentsData = [
-        {
-            id: 'external-hdd',
-            name: 'External HDD',
-            fullName: 'External Hard Drive',
-            image: '/images/components/external-hdd.png',
-            description: 'An external hard drive is a portable storage device that connects to a computer via USB, Thunderbolt, or FireWire. It is housed in its own enclosure and can be easily disconnected and moved between different devices.',
-            function: 'Provides portable, high-capacity storage for backing up system data and transferring large files.'
-        },
-        {
-            id: 'webcam',
-            name: 'Webcam',
-            fullName: 'Web Camera',
-            image: '/images/components/webcam.png',
-            description: 'A web camera, or webcam, is a video camera that feeds or streams an image or video in real-time to or through a computer network. External units often offer superior resolution (1080p/4K) compared to built-in laptop cameras.',
-            function: 'Captures video for live streaming, video conferencing, and recording content.'
-        },
-        {
-            id: 'projector',
-            name: 'Projector',
-            fullName: 'Projector',
-            image: '/images/components/projector.png',
-            description: 'A projector is an optical device that projects an image (or moving images) onto a surface, commonly a projection screen. Most projectors create an image by shining a light through a small transparent lens.',
-            function: 'Displays video output on a large scale for presentations, movies, or classrooms.'
-        },
-        {
-            id: 'printer',
-            name: 'Printer',
-            fullName: 'Printer',
-            image: '/images/components/printer.png',
-            description: 'A printer is an external hardware output device that takes the electronic data stored on a computer or other device and generates a hard copy. Key technologies include Inkjet (for photos) and Laser (for text).',
-            function: 'Produces physical copies of digital documents, photographs, and graphics.'
-        },
-        {
-            id: 'hdd',
-            name: 'HDD',
-            fullName: 'Hard Disk Drive',
-            image: '/images/components/hdd.png',
-            description: 'A Hard Disk Drive (HDD) is an electro-mechanical data storage device that stores and retrieves digital data using magnetic storage and rotating platters. It serves as a cost-effective solution for mass storage.',
-            function: 'Stores operating systems and user files magnetically with high capacity at low cost.'
-        }
-    ];
+    // Load components data from database
+    const componentsData = @json($components);
 
     let currentIndex = 0;
     const track = document.getElementById('galleryTrack');
 
     window.onload = function() {
-        renderGallery();
-        updateFeatured(0);
-        setTimeout(updateGalleryVisuals, 50);
+        if (componentsData.length > 0) {
+            renderGallery();
+            updateFeatured(0);
+            setTimeout(updateGalleryVisuals, 50);
+        }
         
         window.addEventListener('resize', updateGalleryVisuals);
     };
@@ -273,7 +245,7 @@
 
         setTimeout(() => {
             img.src = data.image;
-            title.innerText = data.fullName;
+            title.innerText = data.name;
             desc.innerText = data.description;
             func.innerText = data.function;
 
@@ -283,6 +255,8 @@
     }
 
     function rotateGallery(direction) {
+        if (componentsData.length === 0) return;
+        
         if (direction === 'left') {
             currentIndex = (currentIndex - 1 + componentsData.length) % componentsData.length;
         } else {
@@ -330,5 +304,4 @@
         });
     }
 </script>
-
-@endsection
+@endpush

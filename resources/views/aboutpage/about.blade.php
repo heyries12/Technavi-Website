@@ -1,18 +1,87 @@
-@extends('layouts.home')
+@extends('layouts.app')
+
+@section('wrapper-class', 'min-h-screen w-full bg-slate-900 relative overflow-hidden flex flex-col font-sans selection:bg-cyan-500 selection:text-white')
+
+@section('ambient-lights')
+<div class="ambient-light bg-blue-500 w-[500px] h-[500px] -top-24 -left-24" style="animation-delay: 0s;"></div>
+<div class="ambient-light bg-teal-400 w-[600px] h-[600px] -bottom-24 -right-24" style="animation-delay: 2s;"></div>
+<div class="ambient-light bg-indigo-500 w-[800px] h-[400px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-20"></div>
+@endsection
+
+@section('main-class', 'relative z-10 w-full max-w-5xl mx-auto px-4 pt-20 py-8 pb-20')
+
+@push('styles')
+<style>
+    .font-modern {
+        font-family: 'Montserrat', sans-serif;
+    }
+
+    .glass-card {
+        background: rgba(30, 41, 59, 0.6);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .glass-sub-card {
+        background: rgba(30, 41, 59, 0.4);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .ambient-light {
+        position: fixed;
+        border-radius: 50%;
+        filter: blur(120px);
+        opacity: 0.3;
+        pointer-events: none;
+        z-index: 0;
+        animation: float 8s ease-in-out infinite;
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translate(0, 0) scale(1); }
+        33% { transform: translate(30px, -30px) scale(1.1); }
+        66% { transform: translate(-20px, 20px) scale(0.9); }
+    }
+
+    @keyframes slide-up {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .animate-slide-up {
+        animation: slide-up 0.8s ease-out forwards;
+    }
+
+    @keyframes bounce {
+        0%, 100% {
+            transform: translateY(0);
+        }
+        50% {
+            transform: translateY(-10px);
+        }
+    }
+
+    .animate-bounce {
+        animation: bounce 2s infinite;
+    }
+</style>
+@endpush
 
 @section('content')
-<div class="min-h-screen w-full bg-slate-900 relative overflow-hidden flex flex-col font-sans selection:bg-cyan-500 selection:text-white">
-
-    <!-- Ambient Background Lighting -->
-    <div class="ambient-light bg-blue-500 w-[500px] h-[500px] -top-24 -left-24" style="animation-delay: 0s;"></div>
-    <div class="ambient-light bg-teal-400 w-[600px] h-[600px] -bottom-24 -right-24" style="animation-delay: 2s;"></div>
-    <div class="ambient-light bg-indigo-500 w-[800px] h-[400px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-20"></div>
-
-    <!-- Main Content -->
-    <main class="relative z-10 w-full max-w-5xl mx-auto px-4 py-8 pb-20">
         
         <!-- Page Header -->
-        <div class="text-center mb-8 animate-slide-up" style="animation-delay: 0.1s;">
+        <div class="text-center mt-12 mb-8 animate-slide-up" style="animation-delay: 0.1s;">
             <div class="flex items-center justify-center gap-3 mb-3">
                 <div class="w-10 h-10 bg-gradient-to-br from-cyan-400 to-blue-600 rounded-xl flex items-center justify-center shadow-lg shadow-cyan-500/30 transform -rotate-12">
                     <i class="fa-solid fa-info-circle text-white text-xl"></i>
@@ -272,11 +341,9 @@
                 </div>
             </div>
         </div>
+@endsection
 
-    </main>
-
-</div>
-
+@push('scripts')
 <script>
     // Scroll animation observer
     const observerOptions = {
@@ -304,70 +371,4 @@
         });
     });
 </script>
-
-<style>
-    .font-modern {
-        font-family: 'Montserrat', sans-serif;
-    }
-
-    .glass-card {
-        background: rgba(30, 41, 59, 0.6);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        border: 1px solid rgba(255, 255, 255, 0.05);
-        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-    }
-
-    .glass-sub-card {
-        background: rgba(30, 41, 59, 0.4);
-        backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px);
-        border: 1px solid rgba(255, 255, 255, 0.05);
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-    }
-
-    .ambient-light {
-        position: fixed;
-        border-radius: 50%;
-        filter: blur(120px);
-        opacity: 0.3;
-        pointer-events: none;
-        z-index: 0;
-        animation: float 8s ease-in-out infinite;
-    }
-
-    @keyframes float {
-        0%, 100% { transform: translate(0, 0) scale(1); }
-        33% { transform: translate(30px, -30px) scale(1.1); }
-        66% { transform: translate(-20px, 20px) scale(0.9); }
-    }
-
-    @keyframes slide-up {
-        from {
-            opacity: 0;
-            transform: translateY(30px);
-        }
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    }
-
-    .animate-slide-up {
-        animation: slide-up 0.8s ease-out forwards;
-    }
-
-    @keyframes bounce {
-        0%, 100% {
-            transform: translateY(0);
-        }
-        50% {
-            transform: translateY(-10px);
-        }
-    }
-
-    .animate-bounce {
-        animation: bounce 2s infinite;
-    }
-</style>
-@endsection
+@endpush

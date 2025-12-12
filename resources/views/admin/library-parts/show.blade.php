@@ -81,7 +81,7 @@
             </div>
 
             <!-- Specifications -->
-            @if($part->specifications && count($part->specifications) > 0)
+            @if($part->specifications && is_array($part->specifications) && count($part->specifications) > 0)
                 <div class="bg-slate-800 border border-slate-700 rounded-lg p-6">
                     <h3 class="text-lg font-semibold text-white mb-4 flex items-center">
                         <i class="fas fa-list mr-2 text-cyan-400"></i>
@@ -142,38 +142,6 @@
                             @endif
                         </div>
                     </div>
-                </div>
-            </div>
-
-            <!-- Pricing & Stock -->
-            <div class="bg-slate-800 border border-slate-700 rounded-lg p-6">
-                <h3 class="text-lg font-semibold text-white mb-4 flex items-center">
-                    <i class="fas fa-dollar-sign mr-2 text-cyan-400"></i>
-                    Pricing & Inventory
-                </h3>
-                <div class="space-y-3">
-                    @if($part->price)
-                        <div>
-                            <p class="text-sm text-gray-400 mb-1">Price</p>
-                            <p class="text-2xl font-bold text-cyan-400">{{ $part->formatted_price }}</p>
-                        </div>
-                    @endif
-
-                    @if($part->stock_quantity !== null)
-                        <div class="pt-3 border-t border-slate-700">
-                            <p class="text-sm text-gray-400 mb-1">Stock Quantity</p>
-                            <p class="text-xl font-bold text-white">{{ $part->stock_quantity }} units</p>
-                            @if($part->stock_quantity > 0)
-                                <p class="text-xs text-green-400 mt-1">
-                                    <i class="fas fa-check-circle mr-1"></i>In Stock
-                                </p>
-                            @else
-                                <p class="text-xs text-red-400 mt-1">
-                                    <i class="fas fa-exclamation-circle mr-1"></i>Out of Stock
-                                </p>
-                            @endif
-                        </div>
-                    @endif
                 </div>
             </div>
 

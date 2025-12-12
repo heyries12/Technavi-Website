@@ -1,7 +1,19 @@
-@extends('layouts.main-no-nav')
+@extends('layouts.app')
 
-@section('page-content')
-    <style>
+@php $hideNavbar = true; @endphp
+
+@section('wrapper-class', 'bg-slate-900 min-h-screen flex items-center justify-center p-4 overflow-hidden relative selection:bg-cyan-500 selection:text-white')
+
+@section('ambient-lights')
+<div class="ambient-light bg-blue-500 w-[500px] h-[500px] -top-24 -left-24" style="animation-delay: 0s;"></div>
+<div class="ambient-light bg-teal-400 w-[600px] h-[600px] -bottom-24 -right-24" style="animation-delay: 2s;"></div>
+<div class="ambient-light bg-indigo-500 w-[800px] h-[400px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-20"></div>
+@endsection
+
+@section('main-class', '')
+
+@push('styles')
+<style>
         .glass-card {
             background: rgba(255, 255, 255, 0.08);
             backdrop-filter: blur(20px);
@@ -28,8 +40,11 @@
             transform: translateY(-2px);
             box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
         }
-    </style>
+</style>
+@endpush
 
+@section('content')
+<main class="glass-card w-full max-w-[420px] rounded-3xl p-8 md:p-10 relative overflow-hidden group">
     <!-- Back Arrow -->
     <button onclick="history.back()" class="absolute top-8 left-8 text-slate-300 hover:text-white transition-colors group/back">
         <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 transform group-hover/back:-translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -81,4 +96,7 @@
             </svg>
         </a>
     </div>
+</main>
+
+@include('components.copyright')
 @endsection

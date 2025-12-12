@@ -73,17 +73,17 @@
                     <label for="category" class="block text-sm font-medium text-gray-300 mb-2">
                         Category <span class="text-red-400">*</span>
                     </label>
-                    <select id="category" 
-                            name="category" 
+                    <select id="category"
+                            name="category"
                             class="w-full px-4 py-2 bg-slate-900 border border-slate-700 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 @error('category') border-red-500 @enderror"
                             required>
                         <option value="">Select Category</option>
-                        <option value="hardware" {{ old('category') === 'hardware' ? 'selected' : '' }}>Hardware</option>
-                        <option value="software" {{ old('category') === 'software' ? 'selected' : '' }}>Software</option>
-                        <option value="networking" {{ old('category') === 'networking' ? 'selected' : '' }}>Networking</option>
-                        <option value="troubleshooting" {{ old('category') === 'troubleshooting' ? 'selected' : '' }}>Troubleshooting</option>
-                        <option value="assembly" {{ old('category') === 'assembly' ? 'selected' : '' }}>Assembly</option>
-                        <option value="maintenance" {{ old('category') === 'maintenance' ? 'selected' : '' }}>Maintenance</option>
+                        <option value="Hardware" {{ old('category') === 'Hardware' ? 'selected' : '' }}>Hardware</option>
+                        <option value="Software" {{ old('category') === 'Software' ? 'selected' : '' }}>Software</option>
+                        <option value="Networking" {{ old('category') === 'Networking' ? 'selected' : '' }}>Networking</option>
+                        <option value="Troubleshooting" {{ old('category') === 'Troubleshooting' ? 'selected' : '' }}>Troubleshooting</option>
+                        <option value="Assembly" {{ old('category') === 'Assembly' ? 'selected' : '' }}>Assembly</option>
+                        <option value="Maintenance" {{ old('category') === 'Maintenance' ? 'selected' : '' }}>Maintenance</option>
                     </select>
                     @error('category')
                         <p class="mt-1 text-sm text-red-400">{{ $message }}</p>

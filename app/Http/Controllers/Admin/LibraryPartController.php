@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\LibraryPart;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 /**
@@ -25,13 +26,11 @@ class LibraryPartController extends Controller
         try {
             $query = LibraryPart::query();
             
-            // Search by name, manufacturer, or model number
+            // Search by name or description
             if ($request->filled('search')) {
                 $search = $request->search;
                 $query->where(function($q) use ($search) {
                     $q->where('name', 'like', "%{$search}%")
-                      ->orWhere('manufacturer', 'like', "%{$search}%")
-                      ->orWhere('model_number', 'like', "%{$search}%")
                       ->orWhere('description', 'like', "%{$search}%");
                 });
             }
@@ -71,12 +70,7 @@ class LibraryPartController extends Controller
      */
     public function create()
     {
-        $categories = [
-            'CPU', 'GPU', 'Motherboard', 'RAM', 'Storage', 
-            'Power Supply', 'Case', 'Cooling', 'Peripherals', 'Networking'
-        ];
-        
-        return view('admin.library-parts.create', compact('categories'));
+        return view('admin.library-parts.create');
     }
 
     /**
@@ -92,15 +86,9 @@ class LibraryPartController extends Controller
                 'name' => ['required', 'string', 'max:255'],
                 'category' => ['required', 'string', 'max:100'],
                 'description' => ['required', 'string'],
-                'specifications' => ['nullable', 'array'],
                 'image' => ['nullable', 'image', 'max:2048'],
-                'manufacturer' => ['nullable', 'string', 'max:100'],
-                'model_number' => ['nullable', 'string', 'max:100'],
-                'price' => ['nullable', 'numeric', 'min:0'],
-                'currency' => ['nullable', 'string', 'max:3'],
                 'is_featured' => ['boolean'],
                 'is_available' => ['boolean'],
-                'stock_quantity' => ['nullable', 'integer', 'min:0'],
             ]);
             
             // Handle image upload
@@ -111,11 +99,6 @@ class LibraryPartController extends Controller
             
             // Generate slug from name
             $validated['slug'] = Str::slug($validated['name']);
-            
-            // Set default currency if not provided
-            if (empty($validated['currency'])) {
-                $validated['currency'] = 'USD';
-            }
             
             LibraryPart::create($validated);
             
@@ -158,12 +141,8 @@ class LibraryPartController extends Controller
     {
         try {
             $part = LibraryPart::findOrFail($id);
-            $categories = [
-                'CPU', 'GPU', 'Motherboard', 'RAM', 'Storage', 
-                'Power Supply', 'Case', 'Cooling', 'Peripherals', 'Networking'
-            ];
             
-            return view('admin.library-parts.edit', compact('part', 'categories'));
+            return view('admin.library-parts.edit', compact('part'));
         } catch (\Exception $e) {
             return redirect()
                 ->route('admin.library-parts.index')
@@ -187,22 +166,16 @@ class LibraryPartController extends Controller
                 'name' => ['required', 'string', 'max:255'],
                 'category' => ['required', 'string', 'max:100'],
                 'description' => ['required', 'string'],
-                'specifications' => ['nullable', 'array'],
                 'image' => ['nullable', 'image', 'max:2048'],
-                'manufacturer' => ['nullable', 'string', 'max:100'],
-                'model_number' => ['nullable', 'string', 'max:100'],
-                'price' => ['nullable', 'numeric', 'min:0'],
-                'currency' => ['nullable', 'string', 'max:3'],
                 'is_featured' => ['boolean'],
                 'is_available' => ['boolean'],
-                'stock_quantity' => ['nullable', 'integer', 'min:0'],
             ]);
             
             // Handle image upload
             if ($request->hasFile('image')) {
                 // Delete old image if exists
                 if ($part->image_path) {
-                    \Storage::disk('public')->delete($part->image_path);
+                    Storage::disk('public')->delete($part->image_path);
                 }
                 
                 $validated['image_path'] = $request->file('image')
@@ -239,7 +212,7 @@ class LibraryPartController extends Controller
             
             // Delete image if exists
             if ($part->image_path) {
-                \Storage::disk('public')->delete($part->image_path);
+                Storage::disk('public')->delete($part->image_path);
             }
             
             $part->delete();

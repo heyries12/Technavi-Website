@@ -2,13 +2,35 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\LibraryPart;
 use Illuminate\Http\Request;
 
 class CoreComponentsController extends Controller
 {
     public function index()
     {
-        $components = [
+        // Fetch available library parts from core component category
+        $components = LibraryPart::available()
+            ->where('category', 'CORE COMPONENTS')
+            ->orderBy('is_featured', 'desc')
+            ->orderBy('name', 'asc')
+            ->get()
+            ->map(function ($part) {
+                return [
+                    'id' => $part->slug,
+                    'name' => $part->name,
+                    'fullName' => $part->name,
+                    'category' => $part->category,
+                    'image' => $part->image_path ? asset('storage/' . $part->image_path) : '/images/components/' . strtolower(str_replace(' ', '-', $part->name)) . '.png',
+                    'description' => $part->description ?? 'No description available.',
+                    'function' => $part->description ? substr($part->description, 0, 150) : 'Essential computer component',
+                ];
+            })
+            ->toArray();
+
+        // Fallback to hardcoded data if no database items exist (for development)
+        if (empty($components)) {
+            $components = [
             // ========== CORE COMPONENTS ==========
             'cpu' => [
                 'name' => 'CPU (Central Processing Unit)',
@@ -228,7 +250,8 @@ class CoreComponentsController extends Controller
                 'function' => 'Broadcasts wireless signals to extend network coverage and allows wireless devices to connect to a wired network infrastructure.',
                 'category' => 'Network & Connectivity'
             ],
-        ];
+            ];
+        }
 
         return view('libraryparts.core-components', compact('components'));
     }

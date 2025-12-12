@@ -1,6 +1,17 @@
-@extends('layouts.main')
+@extends('layouts.app')
 
-@section('page-content')
+@section('wrapper-class', 'bg-slate-900 min-h-screen flex items-center justify-center p-4 overflow-hidden relative selection:bg-cyan-500 selection:text-white')
+
+@section('ambient-lights')
+<div class="ambient-light bg-blue-500 w-[500px] h-[500px] -top-24 -left-24" style="animation-delay: 0s;"></div>
+<div class="ambient-light bg-teal-400 w-[600px] h-[600px] -bottom-24 -right-24" style="animation-delay: 2s;"></div>
+<div class="ambient-light bg-indigo-500 w-[800px] h-[400px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-20"></div>
+@endsection
+
+@section('main-class', '')
+
+@section('content')
+<main class="glass-card w-full max-w-[420px] rounded-3xl p-8 md:p-10 relative overflow-hidden group">
     <div class="absolute inset-0 bg-gradient-to-tr from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none">
     </div>
 
@@ -90,4 +101,7 @@
         <div class="w-1.5 h-1.5 rounded-full bg-white/30"></div>
         <div class="h-px w-12 bg-gradient-to-l from-transparent to-white/30"></div>
     </div>
+</main>
+
+@include('components.copyright')
 @endsection

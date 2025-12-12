@@ -1,11 +1,17 @@
-@extends('layouts.libraryparts')
+@extends('layouts.app')
 
 @section('title', 'Core Components')
 
-@section('content')
+@section('wrapper-class', 'min-h-screen w-full bg-slate-900 relative overflow-hidden flex flex-col')
 
+@section('ambient-lights')
+<div class="ambient-light bg-blue-500 w-[500px] h-[500px] -top-24 -left-24" style="animation-delay: 0s;"></div>
+<div class="ambient-light bg-teal-400 w-[600px] h-[600px] -bottom-24 -right-24" style="animation-delay: 2s;"></div>
+<div class="ambient-light bg-indigo-500 w-[800px] h-[400px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-20"></div>
+@endsection
+
+@push('styles')
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
-
 <style>
     .font-modern {
         font-family: 'Montserrat', sans-serif;
@@ -68,7 +74,9 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 </style>
+@endpush
 
+@section('content')
 <div class="container mx-auto px-4 pt-24 pb-20 max-w-6xl relative z-30">
 
     <!-- Page Header -->
@@ -102,7 +110,7 @@
             <img id="featuredImage"
                  src=""
                  alt="Featured Component"
-                 class="relative z-10 w-full max-w-[320px] object-contain drop-shadow-2xl transform hover:scale-105 transition duration-500">
+                 class="relative z-10 w-full max-w-[450px] object-contain drop-shadow-2xl transform hover:scale-105 transition duration-500">
         </div>
 
         <div class="md:w-3/5 p-8 md:p-12 flex flex-col justify-center relative z-20">
@@ -148,58 +156,12 @@
     </div>
 
 </div>
+@endsection
 
+@push('scripts')
 <script>
-    const componentsData = [
-        {
-            id: 'cpu',
-            name: 'CPU',
-            fullName: 'Central Processing Unit (CPU)',
-            image: 'https://images.unsplash.com/photo-1591488320449-011701bb6704?q=80&w=600&auto=format&fit=crop',
-            description: 'The Central Processing Unit (CPU) is the primary component of a computer that acts as its "control center." It is a complex set of electronic circuitry that executes stored program instructions. Modern CPUs contain multiple "cores" allowing them to process several tasks simultaneously.',
-            function: 'Interprets, processes, and executes instructions from hardware and software, acting as the brain of the computer.'
-        },
-        {
-            id: 'motherboard',
-            name: 'Motherboard',
-            fullName: 'Motherboard',
-            image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=600&auto=format&fit=crop',
-            description: 'The motherboard is the main printed circuit board (PCB) that acts as the backbone of the computer. It provides the electrical connections by which the other components of the system communicate. It houses the CPU socket, RAM slots, and various connectors for drives and peripherals.',
-            function: 'Connects and distributes power to the CPU, RAM, storage, and other hardware, ensuring they communicate synchronously.'
-        },
-        {
-            id: 'ram',
-            name: 'RAM',
-            fullName: 'Random Access Memory (RAM)',
-            image: 'https://images.unsplash.com/photo-1562976540-1502c2145186?q=80&w=600&auto=format&fit=crop',
-            description: 'RAM is the computer\'s short-term, volatile memory. It stores data that the processor is currently using or needs immediate access to. Unlike storage drives, RAM is incredibly fast but loses its data when the power is turned off.',
-            function: 'Provides high-speed, temporary storage for active data and running applications to allow for smooth multitasking.'
-        },
-        {
-            id: 'gpu',
-            name: 'GPU',
-            fullName: 'Graphics Processing Unit (GPU)',
-            image: 'https://images.unsplash.com/photo-1555680202-c86f0e12f086?q=80&w=600&auto=format&fit=crop',
-            description: 'A dedicated graphics card contains a specialized processor (the GPU) designed to manipulate and alter memory to accelerate the creation of images. It has its own video memory (VRAM) to handle high-resolution textures.',
-            function: 'Calculates and renders images, video, and 3D animations for display on the monitor.'
-        },
-        {
-            id: 'storage',
-            name: 'Storage',
-            fullName: 'Storage Drive (SSD/HDD)',
-            image: 'https://images.unsplash.com/photo-1597852074816-d933c7d2b988?q=80&w=600&auto=format&fit=crop',
-            description: 'Storage drives are the non-volatile memory of the computer, meaning they retain data even without power. Modern builds typically use Solid State Drives (SSDs) for the operating system due to their blistering speeds.',
-            function: 'Stores the operating system, software programs, and user files (documents, photos, videos) permanently.'
-        },
-        {
-            id: 'case',
-            name: 'Case',
-            fullName: 'PC Case (Chassis)',
-            image: 'https://images.unsplash.com/photo-1587202372775-e229f172b9d7?q=80&w=600&auto=format&fit=crop',
-            description: 'The PC case, or chassis, is the enclosure that houses all the internal components. Beyond aesthetics, it plays a vital role in cooling by directing airflow via intake and exhaust fans.',
-            function: 'Protects internal components from physical damage and dust while facilitating airflow to keep the system cool.'
-        }
-    ];
+    // Load components data from database
+    const componentsData = @json($components);
 
     let currentIndex = 0;
     const track = document.getElementById('galleryTrack');
@@ -302,5 +264,4 @@
         });
     }
 </script>
-
-@endsection
+@endpush

@@ -1,12 +1,18 @@
-@extends('layouts.libraryparts')
+@extends('layouts.app')
 
 @section('title', 'Network & Connectivity')
 
-@section('content')
+@section('wrapper-class', 'min-h-screen w-full bg-slate-900 relative overflow-hidden flex flex-col')
 
+@section('ambient-lights')
+<div class="ambient-light bg-blue-500 w-[500px] h-[500px] -top-24 -left-24" style="animation-delay: 0s;"></div>
+<div class="ambient-light bg-teal-400 w-[600px] h-[600px] -bottom-24 -right-24" style="animation-delay: 2s;"></div>
+<div class="ambient-light bg-indigo-500 w-[800px] h-[400px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-20"></div>
+@endsection
+
+@push('styles')
 <!-- Google Fonts: Montserrat for Modern Titles -->
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
-
 <style>
     /* Modern Font Class */
     .font-modern {
@@ -69,7 +75,9 @@
         border-radius: 0.8rem;
     }
 </style>
+@endpush
 
+@section('content')
 <div class="container mx-auto px-4 pt-24 pb-20 max-w-6xl relative z-30">
 
     <!-- Page Header -->
@@ -109,7 +117,7 @@
             <img id="featuredImage"
                  src=""
                  alt="Featured Network & Connectivity Component"
-                 class="relative z-10 w-full max-w-[320px] object-contain drop-shadow-2xl transform hover:scale-105 transition duration-500">
+                 class="relative z-10 w-full max-w-[450px] object-contain drop-shadow-2xl transform hover:scale-105 transition duration-500">
         </div>
 
         <!-- Right: Text Area -->
@@ -165,74 +173,22 @@
     </div>
 
 </div>
+@endsection
 
+@push('scripts')
 <script>
-    const componentsData = [
-        {
-            id: 'nic',
-            name: 'NIC',
-            fullName: 'Network Interface Card',
-            image: '/images/components/nic.png',
-            description: 'A Network Interface Card (NIC) is a hardware component that connects a computer to a network. It can be integrated into the motherboard or added as an expansion card. Modern NICs support Gigabit or even 10 Gigabit Ethernet speeds and include features like Wake-on-LAN and offload engines to reduce CPU usage.',
-            function: 'Provides physical connection to network infrastructure and handles data packet transmission and reception.'
-        },
-        {
-            id: 'ethernet_cable',
-            name: 'Ethernet Cable',
-            fullName: 'Ethernet Cable (Cat5e/Cat6/Cat7)',
-            image: '/images/components/ethernet-cable.png',
-            description: 'Ethernet cables are the physical medium for wired network connections. Different categories (Cat5e, Cat6, Cat6a, Cat7) support varying speeds and distances. Cat6 cables support up to 10 Gbps over short distances and are shielded against electromagnetic interference, making them ideal for reliable, high-speed connections.',
-            function: 'Transmits data signals between network devices using twisted pair copper wires.'
-        },
-        {
-            id: 'wireless_adapter',
-            name: 'Wireless Adapter',
-            fullName: 'Wireless Network Adapter',
-            image: '/images/components/wireless-adapter.png',
-            description: 'A wireless network adapter enables a computer to connect to Wi-Fi networks. It can be internal (PCIe card or M.2 module) or external (USB dongle). Modern adapters support Wi-Fi 6 (802.11ax) or Wi-Fi 6E standards, offering speeds up to several Gbps and improved performance in congested environments.',
-            function: 'Converts digital data into radio signals for wireless communication with access points and routers.'
-        },
-        {
-            id: 'modem',
-            name: 'Modem',
-            fullName: 'Modem',
-            image: '/images/components/modem.png',
-            description: 'A modem (modulator-demodulator) is a device that converts digital data from a computer into analog signals for transmission over telephone lines, cable, or fiber optic networks, and vice versa. It serves as the gateway between your local network and your Internet Service Provider (ISP).',
-            function: 'Establishes and maintains the connection to the Internet Service Provider and converts signals between digital and analog formats.'
-        },
-        {
-            id: 'router',
-            name: 'Router',
-            fullName: 'Wireless Router',
-            image: '/images/components/router.png',
-            description: 'A router directs data traffic between devices on a local network and the internet. Modern routers combine routing, switching, and wireless access point functionality. They include features like dual-band or tri-band Wi-Fi, Quality of Service (QoS), firewall protection, and parental controls.',
-            function: 'Routes data packets between networks, assigns IP addresses via DHCP, and provides wireless connectivity.'
-        },
-        {
-            id: 'network_switch',
-            name: 'Network Switch',
-            fullName: 'Network Switch',
-            image: '/images/components/network-switch.png',
-            description: 'A network switch is a multi-port device that connects multiple wired devices on a local area network (LAN). Unlike hubs, switches intelligently forward data only to the intended recipient device by learning MAC addresses. Managed switches offer advanced features like VLAN support, port mirroring, and link aggregation.',
-            function: 'Connects multiple wired devices together and efficiently forwards data packets to the correct destination port.'
-        },
-        {
-            id: 'access_point',
-            name: 'Access Point',
-            fullName: 'Wireless Access Point (WAP)',
-            image: '/images/components/access-point.png',
-            description: 'A Wireless Access Point (WAP) extends the wireless coverage of an existing wired network. Unlike a router, it doesn\'t assign IP addresses or perform NAT. WAPs are ideal for businesses or large homes needing extensive Wi-Fi coverage. They support features like multiple SSIDs, guest networks, and seamless roaming.',
-            function: 'Broadcasts wireless signals to extend network coverage and allows wireless devices to connect to a wired network infrastructure.'
-        }
-    ];
+    // Load components data from database
+    const componentsData = @json($components);
 
     let currentIndex = 0;
     const track = document.getElementById('galleryTrack');
 
     window.onload = function() {
-        renderGallery();
-        updateFeatured(0);
-        setTimeout(updateGalleryVisuals, 50);
+        if (componentsData.length > 0) {
+            renderGallery();
+            updateFeatured(0);
+            setTimeout(updateGalleryVisuals, 50);
+        }
         
         window.addEventListener('resize', updateGalleryVisuals);
     };
@@ -273,7 +229,7 @@
 
         setTimeout(() => {
             img.src = data.image;
-            title.innerText = data.fullName;
+            title.innerText = data.name;
             desc.innerText = data.description;
             func.innerText = data.function;
 
@@ -283,6 +239,8 @@
     }
 
     function rotateGallery(direction) {
+        if (componentsData.length === 0) return;
+        
         if (direction === 'left') {
             currentIndex = (currentIndex - 1 + componentsData.length) % componentsData.length;
         } else {
@@ -330,5 +288,4 @@
         });
     }
 </script>
-
-@endsection
+@endpush

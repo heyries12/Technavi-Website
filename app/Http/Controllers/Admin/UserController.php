@@ -87,10 +87,14 @@ class UserController extends Controller
                 'avatar' => ['nullable', 'image', 'max:2048'],
             ]);
             
+            // Convert role to is_admin boolean
+            $validated['is_admin'] = ($validated['role'] === 'admin');
+            unset($validated['role']);
+            
             // Handle avatar upload
             if ($request->hasFile('avatar')) {
-                $validated['avatar_path'] = $request->file('avatar')
-                    ->store('avatars', 'public');
+                $validated['profile_picture'] = $request->file('avatar')
+                    ->store('profile_pictures', 'public');
             }
             
             // Hash password
@@ -168,15 +172,19 @@ class UserController extends Controller
                 'avatar' => ['nullable', 'image', 'max:2048'],
             ]);
             
+            // Convert role to is_admin boolean
+            $validated['is_admin'] = ($validated['role'] === 'admin');
+            unset($validated['role']);
+            
             // Handle avatar upload
             if ($request->hasFile('avatar')) {
                 // Delete old avatar if exists
-                if ($user->avatar_path) {
-                    \Storage::disk('public')->delete($user->avatar_path);
+                if ($user->profile_picture) {
+                    \Storage::disk('public')->delete($user->profile_picture);
                 }
                 
-                $validated['avatar_path'] = $request->file('avatar')
-                    ->store('avatars', 'public');
+                $validated['profile_picture'] = $request->file('avatar')
+                    ->store('profile_pictures', 'public');
             }
             
             // Only update password if provided

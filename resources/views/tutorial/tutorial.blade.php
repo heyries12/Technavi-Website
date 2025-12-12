@@ -1,9 +1,17 @@
-@extends('layouts.home')
+@extends('layouts.app')
 
-@section('page-content')
+@section('wrapper-class', 'min-h-screen w-full bg-slate-900 relative overflow-hidden flex flex-col font-sans selection:bg-cyan-500 selection:text-white')
 
+@section('ambient-lights')
+<div class="ambient-light bg-blue-500 w-[500px] h-[500px] -top-24 -left-24" style="animation-delay: 0s;"></div>
+<div class="ambient-light bg-teal-400 w-[600px] h-[600px] -bottom-24 -right-24" style="animation-delay: 2s;"></div>
+<div class="ambient-light bg-indigo-500 w-[800px] h-[400px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-20"></div>
+@endsection
+
+@section('main-class', 'flex-grow relative z-10 overflow-y-auto pt-32')
+
+@push('styles')
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
-
 <style>
     .font-modern {
         font-family: 'Montserrat', sans-serif;
@@ -223,12 +231,97 @@
             height: 36px;
         }
     }
-</style>
 
-<div class="w-full max-w-7xl mx-auto px-4 py-8 pb-24">
+    /* Category Filter Styles */
+    .category-filter {
+        position: sticky;
+        top: 120px;
+        z-index: 40;
+        background: rgba(15, 23, 42, 0.95);
+        backdrop-filter: blur(16px);
+        border: 1px solid rgba(59, 130, 246, 0.2);
+        border-radius: 20px;
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .category-select {
+        width: 100%;
+        background: rgba(30, 41, 59, 0.8);
+        backdrop-filter: blur(8px);
+        border: 2px solid rgba(59, 130, 246, 0.3);
+        color: white;
+        padding: 1rem 1.5rem;
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        cursor: pointer;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        outline: none;
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%2322d3ee' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 1rem center;
+        background-size: 20px;
+        padding-right: 3rem;
+    }
+
+    .category-select:hover {
+        background-color: rgba(30, 41, 59, 0.95);
+        border-color: rgba(59, 130, 246, 0.6);
+        box-shadow: 0 5px 20px rgba(59, 130, 246, 0.3);
+    }
+
+    .category-select:focus {
+        border-color: rgba(59, 130, 246, 0.8);
+        box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
+    }
+
+    .category-select option {
+        background: rgba(15, 23, 42, 0.98);
+        color: white;
+        padding: 0.75rem;
+        font-weight: 600;
+    }
+
+    .category-select option:hover {
+        background: rgba(59, 130, 246, 0.3);
+    }
+
+    @media (max-width: 768px) {
+        .category-filter {
+            top: 90px;
+            padding: 1rem;
+        }
+
+        .category-select {
+            padding: 0.875rem 3rem 0.875rem 1.25rem;
+            font-size: 0.85rem;
+        }
+    }
+
+    .video-card.hidden {
+        display: none;
+    }
+
+    .no-results {
+        text-align: center;
+        padding: 4rem 2rem;
+        background: rgba(30, 41, 59, 0.4);
+        border-radius: 20px;
+        border: 2px dashed rgba(59, 130, 246, 0.3);
+    }
+</style>
+@endpush
+
+@section('content')
+<div class="w-full max-w-7xl mx-auto px-4 pt-4 pb-24">
     
     <!-- Page Header -->
-    <div class="text-center mb-12 animate-slide-up">
+    <div class="text-center mb-8 mt-4 animate-slide-up">
         <div class="flex items-center justify-center gap-4 mb-4">
             <div class="w-16 h-16 bg-gradient-to-br from-cyan-400 to-blue-600 rounded-2xl flex items-center justify-center shadow-lg shadow-cyan-500/30 transform -rotate-12">
                 <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -245,23 +338,56 @@
         <div class="mt-6 inline-block px-6 py-3 bg-blue-500/20 rounded-full border border-blue-500/30 backdrop-blur-sm">
             <p class="text-sm text-white/80 font-medium">
                 <i class="fa-solid fa-info-circle mr-2 text-cyan-400"></i>
-                Click any video to watch in full screen
+                Click Any Videos
             </p>
         </div>
     </div>
 
+    <!-- Category Filter -->
+    <div class="category-filter">
+        <div class="flex items-center gap-3 mb-4">
+            <i class="fa-solid fa-filter text-cyan-400 text-xl"></i>
+            <h3 class="text-white font-bold text-lg tracking-wide font-modern">FILTER BY CATEGORY</h3>
+        </div>
+        <div class="relative">
+            <select id="categorySelect" class="category-select" onchange="filterByCategory(this.value)">
+                <option value="all">🎬 ALL VIDEOS</option>
+                @foreach($categories as $category)
+                <option value="{{ $category }}">
+                    @if($category === 'HARDWARE' || $category === 'Hardware')
+                        🔧 {{ strtoupper($category) }}
+                    @elseif($category === 'SOFTWARE' || $category === 'Software')
+                        💻 {{ strtoupper($category) }}
+                    @elseif($category === 'NETWORKING' || $category === 'Networking')
+                        🌐 {{ strtoupper($category) }}
+                    @elseif($category === 'TROUBLESHOOTING' || $category === 'Troubleshooting')
+                        🔍 {{ strtoupper($category) }}
+                    @elseif($category === 'ASSEMBLY' || $category === 'Assembly')
+                        🔨 {{ strtoupper($category) }}
+                    @elseif($category === 'MAINTENANCE' || $category === 'Maintenance')
+                        🛠️ {{ strtoupper($category) }}
+                    @else
+                        {{ strtoupper($category) }}
+                    @endif
+                </option>
+                @endforeach
+            </select>
+        </div>
+    </div>
+
     <!-- First Section: 12 Videos -->
-    <div class="mb-12">
+    <div class="mb-12" id="filteredSection">
         <h2 class="text-3xl font-bold text-white mb-6 tracking-wide font-modern uppercase">
             <span class="text-cyan-400">Essential</span> Hardware Guides
         </h2>
         <div class="h-0.5 w-full bg-gradient-to-r from-cyan-500/50 via-blue-500/50 to-transparent mb-8"></div>
         
         <div class="grid-container" id="section1">
-            @foreach($videos as $video)
-                @if($video['section'] == 1)
+            @foreach($videos as $index => $video)
+                @if($index < ceil(count($videos) / 2))
                 <div class="video-card rounded-2xl group"
                      data-video-id="{{ $video['id'] }}"
+                     data-category="{{ $video['category'] }}"
                      onclick="openVideoModal('{{ $video['id'] }}')">
                     
                     <div class="relative overflow-hidden">
@@ -276,6 +402,11 @@
                     </div>
                     
                     <div class="p-5 relative z-20">
+                        <div class="mb-3">
+                            <span class="inline-block px-3 py-1 bg-cyan-500/20 border border-cyan-500/30 rounded-full text-xs font-bold text-cyan-400 tracking-wider">
+                                {{ $video['category'] }}
+                            </span>
+                        </div>
                         <h3 class="text-lg font-bold text-white mb-2 font-modern line-clamp-2">
                             {{ $video['title'] }}
                         </h3>
@@ -290,6 +421,15 @@
                 </div>
                 @endif
             @endforeach
+        </div>
+        
+        <!-- No Results Message -->
+        <div id="noResults" class="no-results hidden">
+            <div class="mb-4">
+                <i class="fa-solid fa-search text-cyan-400 text-5xl opacity-50"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-white mb-2 font-modern">No Videos Found</h3>
+            <p class="text-gray-400">Try selecting a different category to see more tutorials.</p>
         </div>
     </div>
 
@@ -311,10 +451,11 @@
         <div class="h-0.5 w-full bg-gradient-to-r from-blue-500/50 via-cyan-500/50 to-transparent mb-8"></div>
         
         <div class="grid-container" id="section2">
-            @foreach($videos as $video)
-                @if($video['section'] == 2)
+            @foreach($videos as $index => $video)
+                @if($index >= ceil(count($videos) / 2))
                 <div class="video-card rounded-2xl group"
                      data-video-id="{{ $video['id'] }}"
+                     data-category="{{ $video['category'] }}"
                      onclick="openVideoModal('{{ $video['id'] }}')">
                     
                     <div class="relative overflow-hidden">
@@ -329,6 +470,11 @@
                     </div>
                     
                     <div class="p-5 relative z-20">
+                        <div class="mb-3">
+                            <span class="inline-block px-3 py-1 bg-cyan-500/20 border border-cyan-500/30 rounded-full text-xs font-bold text-cyan-400 tracking-wider">
+                                {{ $video['category'] }}
+                            </span>
+                        </div>
                         <h3 class="text-lg font-bold text-white mb-2 font-modern line-clamp-2">
                             {{ $video['title'] }}
                         </h3>
@@ -360,7 +506,9 @@
     </div>
 
 </div>
+@endsection
 
+@section('modal')
 <!-- Video Modal -->
 <div id="videoModal" class="video-modal">
     <div class="modal-backdrop" onclick="closeVideoModal()"></div>
@@ -371,42 +519,44 @@
         <iframe id="videoIframe" class="video-iframe" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
     </div>
 </div>
+@endsection
 
+@push('scripts')
 <script>
     const modal = document.getElementById('videoModal');
     const iframe = document.getElementById('videoIframe');
 
     function openVideoModal(videoId) {
-        // Set the iframe source with YouTube embed URL and parameters
+        
         const embedUrl = `https://www.youtube.com/embed/${videoId}?autoplay=1&controls=1&modestbranding=1&rel=0`;
         iframe.src = embedUrl;
         
-        // Show the modal
+        
         modal.classList.add('active');
         
-        // Prevent body scrolling when modal is open
+     
         document.body.style.overflow = 'hidden';
     }
 
     function closeVideoModal() {
-        // Stop the video by removing the iframe source
+       
         iframe.src = '';
         
-        // Hide the modal
+    
         modal.classList.remove('active');
         
-        // Restore body scrolling
+        
         document.body.style.overflow = '';
     }
 
-    // Close modal on ESC key press
+    
     document.addEventListener('keydown', function(event) {
         if (event.key === 'Escape' && modal.classList.contains('active')) {
             closeVideoModal();
         }
     });
 
-    // Scroll animation for second section
+    
     const section2Container = document.getElementById('section2Container');
     
     const observer = new IntersectionObserver((entries) => {
@@ -420,6 +570,40 @@
     });
 
     observer.observe(section2Container);
-</script>
 
-@endsection
+    // Category Filter Functionality
+    function filterByCategory(category) {
+        // Get all video cards
+        const videoCards = document.querySelectorAll('.video-card');
+        const noResults = document.getElementById('noResults');
+        let visibleCount = 0;
+
+        // Filter videos
+        videoCards.forEach(card => {
+            const cardCategory = card.getAttribute('data-category');
+            
+            if (category === 'all' || cardCategory === category) {
+                card.classList.remove('hidden');
+                visibleCount++;
+            } else {
+                card.classList.add('hidden');
+            }
+        });
+
+        // Show/hide no results message
+        if (visibleCount === 0) {
+            noResults.classList.remove('hidden');
+        } else {
+            noResults.classList.add('hidden');
+        }
+
+        // Scroll to filtered section smoothly
+        if (category !== 'all') {
+            document.getElementById('filteredSection').scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+    }
+</script>
+@endpush

@@ -28,10 +28,18 @@ Route::get('/about', function () {
     return view('aboutpage.about');
 })->name('about');
 
-// === NEW: Profile route ===
-Route::get('/profile', function () {
-    return view('profile.profile');
-})->name('profile');
+// === NEW: Profile routes ===
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', function () {
+        return view('profile.view');
+    })->name('profile');
+    
+    Route::get('/profile/edit', function () {
+        return view('profile.profile');
+    })->name('profile.edit');
+    
+    Route::post('/profile/update', [App\Http\Controllers\SettingsController::class, 'updateProfile'])->name('profile.update');
+});
 
 // === Settings routes ===
 Route::middleware('auth')->group(function () {
@@ -39,8 +47,9 @@ Route::middleware('auth')->group(function () {
     Route::post('/settings/update', [App\Http\Controllers\SettingsController::class, 'update'])->name('settings.update');
 });
 
-// === Tutorial route ===
+// === Tutorial routes ===
 Route::get('/tutorial', [TutorialController::class, 'index'])->name('tutorial');
+Route::get('/tutorial/{slug}', [TutorialController::class, 'show'])->name('tutorial.show');
 
 // === Library Parts routes ===
 Route::get('/library/core-components', [CoreComponentsController::class, 'index'])->name('library.core');
@@ -52,6 +61,7 @@ Route::prefix('parts')->name('parts.')->group(function () {
     Route::get('/peripheral', [PeripheralController::class, 'index'])->name('peripheral');
     Route::get('/network', [LibraryPartsController::class, 'network'])->name('network');
     Route::get('/external', [LibraryPartsController::class, 'external'])->name('external');
+    Route::get('/{slug}', [LibraryPartsController::class, 'show'])->name('show');
 });
 
 // Login routes

@@ -1,324 +1,299 @@
-# Technavi
+# Technavi - PC Parts Educational Platform
 
-**Navigate Your PC Parts**
-
-A comprehensive PC parts navigation and learning platform built with Laravel. Technavi helps users understand computer components through an interactive, beautifully designed interface with a guided onboarding experience.
-
-This project was successfully migrated from .NET Blazor WebAssembly to Laravel, maintaining all functionality while leveraging Laravel's robust backend capabilities and modern frontend tools.
-
----
+An interactive web application for learning about computer hardware components, built with Laravel 11 and modern web technologies.
 
 ## Features
 
-- **Interactive Home Page** - Full navigation with glassmorphism design aesthetic
-- **6-Step Signup Wizard** - Role-based registration paths for Students and IT Professionals
-- **Modern UI/UX** - Glassmorphism design system with smooth animations and transitions
-- **Responsive Design** - Mobile-first approach that works seamlessly across all devices
-- **Session-Based State Management** - Preserves user progress through the signup flow
-- **Interactive Components** - Built with Alpine.js for reactive user experiences
-
----
+- 🔍 **Interactive Component Library** - Browse and learn about PC parts with detailed information
+- 📚 **Educational Tutorials** - Step-by-step guides for understanding computer hardware
+- 👤 **User Authentication** - Secure login and registration system
+- 🎨 **Modern UI** - Beautiful dark theme with ambient lighting effects
+- 📱 **Responsive Design** - Works seamlessly on desktop and mobile devices
+- 🔐 **Admin Panel** - Manage content, users, and tutorials
+- 🖼️ **Profile Management** - Users can upload profile pictures and manage their accounts
 
 ## Tech Stack
 
-- **PHP** 8.2+
-- **Laravel** 12
-- **Tailwind CSS** 4 - Utility-first CSS framework
-- **Alpine.js** 3 - Lightweight JavaScript framework
-- **SQLite** - Database engine
-- **Vite** - Modern frontend build tool for asset compilation
+- **Backend:** Laravel 11.x
+- **Frontend:** Blade Templates, Alpine.js, Tailwind CSS
+- **Database:** MySQL/MariaDB
+- **JavaScript:** Vite for asset bundling
+- **Icons:** Font Awesome 6
 
----
+## Quick Setup (New Machine)
+
+### Option 1: Automated Setup (Recommended)
+
+**Windows:**
+1. Open Command Prompt in the Technavi folder
+2. Run: `setup.bat`
+3. Follow the on-screen instructions
+
+**Mac/Linux:**
+1. Open Terminal in the Technavi folder
+2. Make script executable: `chmod +x setup.sh`
+3. Run: `./setup.sh`
+4. Follow the on-screen instructions
+
+### Option 2: Manual Setup
+
+1. **Install Dependencies:**
+   ```bash
+   composer install
+   npm install
+   ```
+
+2. **Environment Setup:**
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+
+3. **Configure Database:**
+   - Edit `.env` file
+   - Create database: `CREATE DATABASE technavi;`
+   - Update database credentials in `.env`
+
+4. **Run Migrations:**
+   ```bash
+   php artisan migrate
+   php artisan db:seed
+   ```
+
+5. **Build Assets:**
+   ```bash
+   npm run build
+   php artisan storage:link
+   ```
+
+6. **Start Server:**
+   ```bash
+   php artisan serve
+   ```
+
+Visit: http://127.0.0.1:8000
+
+## What to Copy When Transferring
+
+### ✅ Include These Folders/Files:
+- `app/` - Application logic
+- `bootstrap/` - Framework bootstrap
+- `config/` - Configuration files
+- `database/` - Migrations and seeders
+- `public/` - Public assets and images
+- `resources/` - Views, CSS, and JavaScript
+- `routes/` - Route definitions
+- `storage/` - Storage (folders only, not cached files)
+- `.env.example` - Environment template
+- `composer.json` - PHP dependencies
+- `package.json` - JavaScript dependencies
+- `artisan` - CLI tool
+- All configuration `.php` files
+- `DEPLOYMENT-GUIDE.md` - This guide
+- `setup.bat` / `setup.sh` - Setup scripts
+
+### ❌ Exclude These (Will Be Regenerated):
+- `vendor/` - Created by `composer install`
+- `node_modules/` - Created by `npm install`
+- `.env` - Must be configured manually
+- `storage/framework/cache/`
+- `storage/framework/sessions/`
+- `storage/framework/views/`
+- `storage/logs/` (except keep the folder)
 
 ## Prerequisites
 
-Before setting up Technavi on a fresh machine, ensure you have the following installed:
+Before setting up, ensure you have:
 
-- **PHP** 8.1 or higher
-- **Composer** - PHP dependency manager
-- **Node.js** 18 or higher
-- **npm** - Node package manager (comes with Node.js)
+1. **PHP 8.1+** - [Download](https://www.php.net/downloads)
+2. **Composer** - [Download](https://getcomposer.org/)
+3. **Node.js 18+** - [Download](https://nodejs.org/)
+4. **MySQL/MariaDB** - [Download MySQL](https://dev.mysql.com/downloads/) or use XAMPP
+5. **Git** (optional) - [Download](https://git-scm.com/)
 
-### Installing Prerequisites
+## Default Credentials
 
-**Windows:**
-- PHP: Download from [windows.php.net](https://windows.php.net/download/)
-- Composer: [getcomposer.org](https://getcomposer.org/)
-- Node.js: [nodejs.org](https://nodejs.org/)
+After running `php artisan db:seed`:
 
-**macOS:**
-```bash
-brew install php
-brew install composer
-brew install node
-```
+**Admin Account:**
+- Email: `admin@technavi.com`
+- Password: `admin123`
 
-**Linux (Ubuntu/Debian):**
-```bash
-sudo apt update
-sudo apt install php php-cli php-mbstring php-xml php-sqlite3
-curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
-curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -
-sudo apt install nodejs
-```
+⚠️ **Change these credentials immediately after first login!**
 
----
-
-## Fresh Machine Setup Instructions
-
-Follow these steps to set up Technavi on a completely fresh machine:
-
-### 1. Clone the Repository
+## Common Commands
 
 ```bash
-git clone <repository-url>
-cd Technavi
-```
-
-### 2. Install PHP Dependencies
-
-```bash
-composer install
-```
-
-This will install all Laravel dependencies and packages defined in [`composer.json`](composer.json:1).
-
-### 3. Install Node Dependencies
-
-```bash
-npm install
-```
-
-This installs Tailwind CSS, Alpine.js, Vite, and other frontend dependencies from [`package.json`](package.json:1).
-
-### 4. Configure Environment
-
-Copy the example environment file and configure it:
-
-```bash
-cp .env.example .env
-```
-
-### 5. Generate Application Key
-
-```bash
-php artisan key:generate
-```
-
-This generates a unique application key for encryption and security.
-
-### 6. Create SQLite Database
-
-**On Windows (PowerShell):**
-```powershell
-New-Item database/database.sqlite
-```
-
-**On macOS/Linux:**
-```bash
-touch database/database.sqlite
-```
-
-Alternatively, manually create an empty file named `database.sqlite` in the [`database/`](database/) directory.
-
-### 7. Run Database Migrations
-
-```bash
-php artisan migrate
-```
-
-This creates all necessary database tables defined in [`database/migrations/`](database/migrations/).
-
-### 8. Build Frontend Assets
-
-```bash
-npm run build
-```
-
-This compiles Tailwind CSS and JavaScript assets using Vite.
-
----
-
-## Development Commands
-
-### Start Development Server
-
-```bash
+# Development server
 php artisan serve
-```
 
-The application will be available at `http://localhost:8000`
-
-### Watch Assets (Hot Reload)
-
-In a separate terminal, run:
-
-```bash
-npm run dev
-```
-
-This watches for changes in CSS and JavaScript files and automatically recompiles them with hot module replacement (HMR).
-
-### Build for Production
-
-```bash
+# Build assets for production
 npm run build
+
+# Development mode with hot-reload
+npm run dev
+
+# Clear all caches
+php artisan optimize:clear
+
+# Create new admin user
+php artisan make:admin
+
+# View all routes
+php artisan route:list
+
+# Run migrations
+php artisan migrate
+
+# Reset database (⚠️ WARNING: Deletes all data)
+php artisan migrate:fresh --seed
 ```
-
-Creates optimized, minified assets for production deployment.
-
-### Run Tests
-
-```bash
-php artisan test
-```
-
-### Clear Application Cache
-
-```bash
-php artisan cache:clear
-php artisan config:clear
-php artisan view:clear
-```
-
----
-
-## Application Routes
-
-The following routes are available in Technavi:
-
-| Route | Purpose | Controller |
-|-------|---------|-----------|
-| `/` | Home page with navigation | [`HomeController`](app/Http/Controllers/HomeController.php:1) |
-| `/signup` | Step 1 - Welcome & Role Selection | [`SignupController`](app/Http/Controllers/SignupController.php:1) |
-| `/signup/step2` | Step 2 - Personal Information | SignupController |
-| `/signup/step3` | Step 3 - Account Details | SignupController |
-| `/signup/step4` | Step 4 - Preferences | SignupController |
-| `/signup/step5` | Step 5 - Review & Confirm | SignupController |
-| `/signup/success` | Success Page | SignupController |
-
-All routes are defined in [`routes/web.php`](routes/web.php:1).
-
----
 
 ## Project Structure
 
 ```
 Technavi/
 ├── app/
-│   ├── Http/
-│   │   └── Controllers/        # Application controllers
-│   │       ├── HomeController.php
-│   │       └── SignupController.php
-│   └── Models/                 # Eloquent models
-├── config/                     # Configuration files
+│   ├── Http/Controllers/     # Application controllers
+│   ├── Models/               # Database models
+│   └── Console/Commands/     # Custom artisan commands
 ├── database/
-│   ├── migrations/             # Database migrations
-│   └── database.sqlite         # SQLite database file
-├── public/                     # Public assets (compiled)
+│   ├── migrations/           # Database migrations
+│   └── seeders/             # Database seeders
+├── public/
+│   ├── images/              # Static images
+│   └── index.php            # Application entry point
 ├── resources/
-│   ├── css/
-│   │   └── app.css            # Main CSS file with glassmorphism classes
-│   ├── js/
-│   │   └── app.js             # JavaScript entry point
-│   └── views/                 # Blade templates
-│       ├── layouts/           # Layout files (app.blade.php, main.blade.php)
-│       ├── components/        # Reusable components (logo, ambient-lights)
-│       ├── signup/            # Signup wizard views (step1-5, success)
-│       └── home.blade.php     # Home page view
+│   ├── views/               # Blade templates
+│   ├── css/                 # Stylesheets
+│   └── js/                  # JavaScript files
 ├── routes/
-│   └── web.php                # Web routes
-├── tailwind.config.js         # Tailwind CSS configuration
-├── vite.config.js             # Vite build configuration
-└── composer.json              # PHP dependencies
+│   └── web.php              # Web routes
+└── storage/
+    ├── app/                 # Application storage
+    └── logs/                # Application logs
 ```
 
-### Key Files & Directories
+## Key Features Explained
 
-- **[`resources/css/app.css`](resources/css/app.css:1)** - Contains custom glassmorphism classes and Tailwind configurations
-- **[`resources/views/layouts/`](resources/views/layouts/)** - Blade layout templates with ambient lighting effects
-- **[`resources/views/components/`](resources/views/components/)** - Reusable UI components
-- **[`app/Http/Controllers/SignupController.php`](app/Http/Controllers/SignupController.php:1)** - Handles multi-step signup wizard logic with session management
+### User Roles
+- **Guest** - Can view home page only
+- **User** - Access to all content (requires login/signup)
+- **Admin** - Full access including admin panel
 
----
+### Navigation Features
+- Profile dropdown with user info
+- Sign-out confirmation modal
+- Login modal for restricted content
+- Responsive sidebar menu
 
-## Glassmorphism Design System
+### Content Management
+- Tutorial management (Admin)
+- Library parts management (Admin)
+- User management (Admin)
 
-Technavi features a custom glassmorphism design system with:
+## Troubleshooting
 
-- Frosted glass effects using backdrop filters
-- Gradient backgrounds with ambient lighting
-- Smooth transitions and animations
-- Consistent spacing and typography
-- Accessible color contrast ratios
+### Common Issues
 
-The glassmorphism styles are defined in [`resources/css/app.css`](resources/css/app.css:1) and applied through Tailwind CSS utility classes.
+**1. "Class not found" errors:**
+```bash
+composer dump-autoload
+php artisan clear-compiled
+```
 
----
+**2. Permission errors (Linux/Mac):**
+```bash
+chmod -R 775 storage bootstrap/cache
+```
 
-## Documentation
+**3. Database connection failed:**
+- Check MySQL service is running
+- Verify `.env` database credentials
+- Ensure database exists
 
-For more detailed information, refer to these documentation files:
+**4. Assets not loading:**
+```bash
+npm run build
+php artisan storage:link
+```
 
-- **[TESTING-CHECKLIST.md](TESTING-CHECKLIST.md:1)** - Comprehensive testing checklist for all features
-- **[MIGRATION-COMPLETE.md](MIGRATION-COMPLETE.md:1)** - Details about the Blazor to Laravel migration
-- **[SETUP-SUMMARY.md](SETUP-SUMMARY.md:1)** - Summary of the initial setup process
-- **[ISSUES-FIXED.md](ISSUES-FIXED.md:1)** - Log of resolved issues during development
+**5. White screen/500 error:**
+- Check `storage/logs/laravel.log`
+- Set `APP_DEBUG=true` in `.env` temporarily
+- Run `php artisan optimize:clear`
 
----
+## Development Workflow
 
-## Browser Support
+1. **Start Development:**
+   ```bash
+   # Terminal 1: Start server
+   php artisan serve
+   
+   # Terminal 2: Watch assets
+   npm run dev
+   ```
 
-- Chrome 90+
-- Firefox 88+
-- Safari 14+
-- Edge 90+
+2. **Make Changes:**
+   - Edit files in `resources/views/`, `app/`, or `routes/`
+   - Changes auto-reload with Vite
 
-*Note: Glassmorphism effects require modern browsers with backdrop-filter support.*
+3. **Database Changes:**
+   ```bash
+   # Create migration
+   php artisan make:migration create_table_name
+   
+   # Run migration
+   php artisan migrate
+   ```
 
----
+## Production Deployment
 
-## Contributing
+For production servers:
 
-Contributions are welcome! Please follow these guidelines:
+1. Set environment variables in `.env`:
+   ```
+   APP_ENV=production
+   APP_DEBUG=false
+   ```
 
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
+2. Optimize application:
+   ```bash
+   npm run build
+   php artisan config:cache
+   php artisan route:cache
+   php artisan view:cache
+   ```
 
----
+3. Set proper permissions (Linux):
+   ```bash
+   chmod -R 755 storage bootstrap/cache
+   chown -R www-data:www-data storage bootstrap/cache
+   ```
+
+4. Use a proper web server (Apache/Nginx) instead of `php artisan serve`
+
+## Support & Documentation
+
+- **Full Setup Guide:** See `DEPLOYMENT-GUIDE.md`
+- **Laravel Documentation:** https://laravel.com/docs
+- **Tailwind CSS:** https://tailwindcss.com/docs
+- **Alpine.js:** https://alpinejs.dev/
+
+## Version Information
+
+- **Project Version:** 1.0.0
+- **Laravel:** 11.x
+- **PHP Required:** 8.1+
+- **Node.js Required:** 18+
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+This project is proprietary software. All rights reserved.
 
 ---
 
-## Credits
+**Created:** December 2025  
+**Last Updated:** December 2025
 
-**Migration & Development:**
-- Successfully migrated from .NET Blazor WebAssembly to Laravel
-- Implemented glassmorphism design system
-- Developed 6-step wizard with role-based flows
-- Created session-based state management
-
-**Built With:**
-- [Laravel](https://laravel.com/) - The PHP Framework for Web Artisans
-- [Tailwind CSS](https://tailwindcss.com/) - A utility-first CSS framework
-- [Alpine.js](https://alpinejs.dev/) - Your new, lightweight, JavaScript framework
-- [Vite](https://vitejs.dev/) - Next Generation Frontend Tooling
-
----
-
-## Support
-
-For questions or issues:
-- Check existing documentation in the `docs/` directory
-- Review [ISSUES-FIXED.md](ISSUES-FIXED.md:1) for common problems and solutions
-- Open an issue on GitHub for new problems
-
----
-
-**Technavi** - Navigate Your PC Parts with Confidence 🚀
+For additional help, refer to `DEPLOYMENT-GUIDE.md` for detailed setup instructions.

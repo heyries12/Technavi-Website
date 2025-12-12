@@ -1,11 +1,17 @@
-@extends('layouts.libraryparts')
+@extends('layouts.app')
 
 @section('title', 'Peripheral Devices')
 
-@section('content')
+@section('wrapper-class', 'min-h-screen w-full bg-slate-900 relative overflow-hidden flex flex-col')
 
+@section('ambient-lights')
+<div class="ambient-light bg-blue-500 w-[500px] h-[500px] -top-24 -left-24" style="animation-delay: 0s;"></div>
+<div class="ambient-light bg-teal-400 w-[600px] h-[600px] -bottom-24 -right-24" style="animation-delay: 2s;"></div>
+<div class="ambient-light bg-indigo-500 w-[800px] h-[400px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-20"></div>
+@endsection
+
+@push('styles')
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
-
 <style>
     .font-modern {
         font-family: 'Montserrat', sans-serif;
@@ -68,7 +74,9 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 </style>
+@endpush
 
+@section('content')
 <div class="container mx-auto px-4 pt-24 pb-20 max-w-6xl relative z-30">
 
     <!-- Page Header -->
@@ -103,7 +111,7 @@
             <img id="featuredImage"
                  src=""
                  alt="Featured Peripheral"
-                 class="relative z-10 w-full max-w-[320px] object-contain drop-shadow-2xl transform hover:scale-105 transition duration-500">
+                 class="relative z-10 w-full max-w-[450px] object-contain drop-shadow-2xl transform hover:scale-105 transition duration-500">
         </div>
 
         <div class="md:w-3/5 p-8 md:p-12 flex flex-col justify-center relative z-20">
@@ -152,58 +160,22 @@
     </div>
 
 </div>
+@endsection
 
+@push('scripts')
 <script>
-    const componentsData = [
-        {
-            id: 'monitor',
-            name: 'Monitor',
-            fullName: 'Monitor (Display)',
-            image: 'https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?q=80&w=600&auto=format&fit=crop',
-            description: 'The monitor is the primary output device that displays visual information from the computer. Modern monitors come in various sizes and resolutions, from Full HD to 4K and beyond.',
-            function: 'Displays visual output from the computer, including text, images, videos, and applications.'
-        },
-        {
-            id: 'keyboard',
-            name: 'Keyboard',
-            fullName: 'Keyboard',
-            image: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?q=80&w=600&auto=format&fit=crop',
-            description: 'The keyboard is the primary input device for typing and controlling the computer. It allows users to enter text, commands, and shortcuts efficiently.',
-            function: 'Enables text input, command execution, and navigation through keyboard shortcuts.'
-        },
-        {
-            id: 'mouse',
-            name: 'Mouse',
-            fullName: 'Mouse (Pointing Device)',
-            image: 'https://images.unsplash.com/photo-1527814050087-3793815479db?q=80&w=600&auto=format&fit=crop',
-            description: 'The mouse is a pointing device that allows users to interact with graphical user interfaces. It provides precise cursor control and enables clicking, dragging, and scrolling.',
-            function: 'Provides cursor control and interaction with graphical elements on screen.'
-        },
-        {
-            id: 'speaker',
-            name: 'Speaker',
-            fullName: 'Speaker (Audio Output)',
-            image: 'https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?q=80&w=600&auto=format&fit=crop',
-            description: 'Speakers are audio output devices that convert electrical signals into sound waves. They enable users to hear music, videos, games, and system notifications.',
-            function: 'Outputs audio from the computer, including music, videos, and sound effects.'
-        },
-        {
-            id: 'usb',
-            name: 'USB Drive',
-            fullName: 'USB Flash Drive',
-            image: 'https://images.unsplash.com/photo-1624823183493-ed5832f48f18?q=80&w=600&auto=format&fit=crop',
-            description: 'USB flash drives are portable storage devices that connect via USB ports. They provide convenient data transfer and backup solutions with varying storage capacities.',
-            function: 'Portable data storage and transfer between different computers and devices.'
-        }
-    ];
+    // Load components data from database
+    const componentsData = @json($components);
 
     let currentIndex = 0;
     const track = document.getElementById('galleryTrack');
 
     window.onload = function() {
-        renderGallery();
-        updateFeatured(0);
-        setTimeout(updateGalleryVisuals, 50);
+        if (componentsData.length > 0) {
+            renderGallery();
+            updateFeatured(0);
+            setTimeout(updateGalleryVisuals, 50);
+        }
         
         window.addEventListener('resize', updateGalleryVisuals);
     };
@@ -244,7 +216,7 @@
 
         setTimeout(() => {
             img.src = data.image;
-            title.innerText = data.fullName;
+            title.innerText = data.name;
             desc.innerText = data.description;
             func.innerText = data.function;
 
@@ -254,6 +226,8 @@
     }
 
     function rotateGallery(direction) {
+        if (componentsData.length === 0) return;
+        
         if (direction === 'left') {
             currentIndex = (currentIndex - 1 + componentsData.length) % componentsData.length;
         } else {
@@ -301,5 +275,4 @@
         });
     }
 </script>
-
-@endsection
+@endpush

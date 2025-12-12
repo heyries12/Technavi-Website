@@ -19,6 +19,7 @@ class User extends Authenticatable
      */
     protected $fillable = [
         'name',
+        'username',
         'email',
         'password',
         'role',
@@ -28,6 +29,10 @@ class User extends Authenticatable
         'certification_path',
         'is_active',
         'last_login_at',
+        'profile_picture',
+        'profession',
+        'age',
+        'expertise',
     ];
 
     /**

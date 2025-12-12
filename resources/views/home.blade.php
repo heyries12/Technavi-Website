@@ -1,13 +1,25 @@
-@extends('layouts.home')
+@extends('layouts.app')
 
-@section('page-content')
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+@section('wrapper-class', 'min-h-screen w-full bg-slate-900 relative overflow-hidden flex flex-col font-sans selection:bg-cyan-500 selection:text-white')
 
-    <style>
-        .font-modern {
-            font-family: 'Montserrat', sans-serif;
-        }
-    </style>
+@section('ambient-lights')
+<div class="ambient-light bg-blue-500 w-[500px] h-[500px] -top-24 -left-24" style="animation-delay: 0s;"></div>
+<div class="ambient-light bg-teal-400 w-[600px] h-[600px] -bottom-24 -right-24" style="animation-delay: 2s;"></div>
+<div class="ambient-light bg-indigo-500 w-[800px] h-[400px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-20"></div>
+@endsection
+
+@section('main-class', 'flex-grow relative z-10 overflow-y-auto')
+
+@push('styles')
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+    .font-modern {
+        font-family: 'Montserrat', sans-serif;
+    }
+</style>
+@endpush
+
+@section('content')
 
     <!-- Section 1: Hero -->
     <section class="content-section min-h-screen flex flex-col items-center justify-center">
@@ -36,14 +48,6 @@
             <p class="text-lg md:text-xl text-cyan-400 font-bold tracking-wider font-modern">
                 Navigate Your PC Parts
             </p>
-        </div>
-
-        <!-- Scroll Indicator -->
-        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
-            <div class="flex flex-col items-center gap-2 text-cyan-400">
-                <span class="text-xs font-semibold tracking-wider">SCROLL TO EXPLORE</span>
-                <i class="fa-solid fa-chevron-down text-lg"></i>
-            </div>
         </div>
     </section>
 
@@ -276,31 +280,50 @@
                         Ready to begin your journey?
                     </p>
                     <div class="flex gap-4">
+                        @guest
+                        <a href="/parts/core" @click.prevent="isLoginModalOpen = true" class="bg-gradient-to-r from-cyan-500 to-blue-600 text-white px-8 py-4 rounded-xl font-bold text-lg hover:shadow-lg hover:shadow-cyan-500/50 transition-all duration-300 hover:scale-105">
+                            Explore Components
+                        </a>
+                        <a href="/tutorial" @click.prevent="isLoginModalOpen = true" class="glass-card text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-white/20 transition-all duration-300 hover:scale-105">
+                            Start Learning
+                        </a>
+                        @else
                         <a href="/parts/core" class="bg-gradient-to-r from-cyan-500 to-blue-600 text-white px-8 py-4 rounded-xl font-bold text-lg hover:shadow-lg hover:shadow-cyan-500/50 transition-all duration-300 hover:scale-105">
                             Explore Components
                         </a>
                         <a href="/tutorial" class="glass-card text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-white/20 transition-all duration-300 hover:scale-105">
                             Start Learning
                         </a>
+                        @endguest
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Alpine.js Scroll Reveal Logic -->
-    <script>
-    document.addEventListener('alpine:init', () => {
-        // Intersection Observer for scroll reveal
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('revealed');
-                }
-            });
-        }, { threshold: 0.1 });
-        
-        document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
-    });
-    </script>
 @endsection
+
+@section('decorative-elements')
+<div class="absolute bottom-16 left-0 w-1/3 md:w-1/4 space-y-6 opacity-60 pointer-events-none hidden md:block">
+    <div class="tech-line w-1/2 ml-8"></div>
+    <div class="tech-line w-3/4 ml-8"></div>
+    <div class="tech-line w-full ml-8"></div>
+</div>
+@endsection
+
+@push('scripts')
+<script>
+document.addEventListener('alpine:init', () => {
+    // Intersection Observer for scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('revealed');
+            }
+        });
+    }, { threshold: 0.1 });
+    
+    document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
+});
+</script>
+@endpush

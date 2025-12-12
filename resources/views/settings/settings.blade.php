@@ -1,23 +1,25 @@
 @extends('layouts.app')
 
-@section('content')
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+@section('wrapper-class', 'min-h-screen w-full bg-slate-800 relative overflow-hidden flex flex-col font-sans selection:bg-cyan-500 selection:text-white')
 
+@section('ambient-lights')
+<div class="ambient-light bg-blue-500 w-[500px] h-[500px] -top-24 -left-24" style="animation-delay: 0s;"></div>
+<div class="ambient-light bg-teal-400 w-[600px] h-[600px] -bottom-24 -right-24" style="animation-delay: 2s;"></div>
+<div class="ambient-light bg-indigo-500 w-[800px] h-[400px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-20"></div>
+@endsection
+
+@section('main-class', 'flex-grow flex flex-col items-center justify-center relative z-10 p-4 pb-20')
+
+@push('styles')
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
     .font-modern {
         font-family: 'Montserrat', sans-serif;
     }
 </style>
+@endpush
 
-<div class="min-h-screen w-full bg-slate-800 relative overflow-hidden flex flex-col font-sans selection:bg-cyan-500 selection:text-white">
-
-    <!-- Ambient Background Lighting -->
-    <div class="ambient-light bg-blue-500 w-[500px] h-[500px] -top-24 -left-24" style="animation-delay: 0s;"></div>
-    <div class="ambient-light bg-teal-400 w-[600px] h-[600px] -bottom-24 -right-24" style="animation-delay: 2s;"></div>
-    <div class="ambient-light bg-indigo-500 w-[800px] h-[400px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-20"></div>
-
-    <!-- Main Content -->
-    <main class="flex-grow flex flex-col items-center justify-center relative z-10 p-4 pb-20 pt-24">
+@section('content')
         <div class="w-full max-w-4xl animate-slide-up">
             <!-- Page Header -->
             <div class="text-center mb-8">
@@ -74,7 +76,7 @@
                     <div class="space-y-4">
                         <!-- Name -->
                         <div>
-                            <label class="text-xs font-semibold text-slate-300 uppercase block mb-2">Full Name</label>
+                            <label class="text-xs font-semibold text-slate-700 uppercase block mb-2">Full Name</label>
                             <input type="text" name="name" value="{{ old('name', $user->name) }}" required
                                    class="w-full glass-pill px-4 py-3 rounded-xl text-slate-800 font-medium placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500 transition-all @error('name') border-2 border-red-500 @enderror">
                             @error('name')
@@ -84,7 +86,7 @@
 
                         <!-- Email -->
                         <div>
-                            <label class="text-xs font-semibold text-slate-300 uppercase block mb-2">Email Address</label>
+                            <label class="text-xs font-semibold text-slate-700 uppercase block mb-2">Email Address</label>
                             <input type="email" name="email" value="{{ old('email', $user->email) }}" required
                                    class="w-full glass-pill px-4 py-3 rounded-xl text-slate-800 font-medium placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500 transition-all @error('email') border-2 border-red-500 @enderror">
                             @error('email')
@@ -94,7 +96,7 @@
 
                         <!-- Password Change -->
                         <div class="pt-4 border-t border-slate-600">
-                            <label class="text-xs font-semibold text-slate-300 uppercase block mb-2">Change Password (Optional)</label>
+                            <label class="text-xs font-semibold text-slate-700 uppercase block mb-2">Change Password (Optional)</label>
                             <div class="space-y-3">
                                 <input type="password" name="password" placeholder="New password (leave blank to keep current)"
                                        class="w-full glass-pill px-4 py-3 rounded-xl text-slate-800 font-medium placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500 transition-all @error('password') border-2 border-red-500 @enderror">
@@ -104,7 +106,7 @@
                             @error('password')
                                 <p class="mt-2 text-sm text-red-400">{{ $message }}</p>
                             @enderror
-                            <p class="mt-2 text-xs text-slate-400">Password must be at least 8 characters long</p>
+                            <p class="mt-2 text-xs text-slate-600">Password must be at least 8 characters long</p>
                         </div>
                     </div>
                 </div>
@@ -121,7 +123,7 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <!-- Profession -->
                         <div>
-                            <label class="text-xs font-semibold text-slate-300 uppercase block mb-2">Profession/Title</label>
+                            <label class="text-xs font-semibold text-slate-700 uppercase block mb-2">Profession/Title</label>
                             <input type="text" name="profession" value="{{ old('profession') }}" placeholder="e.g., Tech Enthusiast, PC Builder"
                                    class="w-full glass-pill px-4 py-3 rounded-xl text-slate-800 font-medium placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500 transition-all @error('profession') border-2 border-red-500 @enderror">
                             @error('profession')
@@ -131,7 +133,7 @@
 
                         <!-- Location -->
                         <div>
-                            <label class="text-xs font-semibold text-slate-300 uppercase block mb-2">Location</label>
+                            <label class="text-xs font-semibold text-slate-700 uppercase block mb-2">Location</label>
                             <input type="text" name="location" value="{{ old('location', $user->phone) }}" placeholder="City, State/Country"
                                    class="w-full glass-pill px-4 py-3 rounded-xl text-slate-800 font-medium placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500 transition-all @error('location') border-2 border-red-500 @enderror">
                             @error('location')
@@ -141,7 +143,7 @@
 
                         <!-- Role/Specialization -->
                         <div>
-                            <label class="text-xs font-semibold text-slate-300 uppercase block mb-2">Role/Specialization</label>
+                            <label class="text-xs font-semibold text-slate-700 uppercase block mb-2">Role/Specialization</label>
                             <input type="text" name="role" value="{{ old('role', $user->role) }}" placeholder="e.g., IT Professional, Student"
                                    class="w-full glass-pill px-4 py-3 rounded-xl text-slate-800 font-medium placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500 transition-all @error('role') border-2 border-red-500 @enderror">
                             @error('role')
@@ -151,7 +153,7 @@
 
                         <!-- Age -->
                         <div>
-                            <label class="text-xs font-semibold text-slate-300 uppercase block mb-2">Age</label>
+                            <label class="text-xs font-semibold text-slate-700 uppercase block mb-2">Age</label>
                             <input type="number" name="age" value="{{ old('age') }}" placeholder="Enter your age" min="13" max="120"
                                    class="w-full glass-pill px-4 py-3 rounded-xl text-slate-800 font-medium placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500 transition-all @error('age') border-2 border-red-500 @enderror">
                             @error('age')
@@ -162,7 +164,7 @@
 
                     <!-- About Me -->
                     <div class="pt-4">
-                        <label class="text-xs font-semibold text-slate-300 uppercase block mb-2">About Me</label>
+                        <label class="text-xs font-semibold text-slate-700 uppercase block mb-2">About Me</label>
                         <textarea name="about" rows="4" placeholder="Tell us about yourself, your interests in PC building, experience, or anything you'd like to share..."
                                   class="w-full glass-pill px-4 py-3 rounded-xl text-slate-800 placeholder-slate-400 leading-relaxed resize-none focus:outline-none focus:ring-2 focus:ring-cyan-500 transition-all @error('about') border-2 border-red-500 @enderror">{{ old('about', $user->bio) }}</textarea>
                         @error('about')
@@ -172,8 +174,8 @@
 
                     <!-- Expertise -->
                     <div>
-                        <label class="text-xs font-semibold text-slate-300 uppercase block mb-2">Areas of Expertise</label>
-                        <p class="text-xs text-slate-400 mb-2">Enter your areas of expertise separated by commas</p>
+                        <label class="text-xs font-semibold text-slate-700 uppercase block mb-2">Areas of Expertise</label>
+                        <p class="text-xs text-slate-600 mb-2">Enter your areas of expertise separated by commas</p>
                         <input type="text" name="expertise" value="{{ old('expertise') }}" placeholder="Gaming PCs, Graphics Cards, CPU Selection, Cooling Systems"
                                class="w-full glass-pill px-4 py-3 rounded-xl text-slate-800 font-medium placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500 transition-all @error('expertise') border-2 border-red-500 @enderror">
                         @error('expertise')
@@ -212,19 +214,17 @@
                 </div>
             </form>
         </div>
-    </main>
+@endsection
 
-    <!-- Decorative Bottom Lines -->
-    <div class="absolute bottom-16 left-0 w-1/3 md:w-1/4 space-y-6 opacity-60 pointer-events-none hidden md:block">
-        <div class="tech-line w-1/2 ml-8"></div>
-        <div class="tech-line w-3/4 ml-8"></div>
-        <div class="tech-line w-full ml-8"></div>
-    </div>
-    <div class="absolute bottom-16 right-0 w-1/3 md:w-1/4 space-y-6 opacity-60 pointer-events-none flex flex-col items-end hidden md:flex">
-        <div class="tech-line w-1/2 mr-8"></div>
-        <div class="tech-line w-3/4 mr-8"></div>
-        <div class="tech-line w-full mr-8"></div>
-    </div>
-
+@section('decorative-elements')
+<div class="absolute bottom-16 left-0 w-1/3 md:w-1/4 space-y-6 opacity-60 pointer-events-none hidden md:block">
+    <div class="tech-line w-1/2 ml-8"></div>
+    <div class="tech-line w-3/4 ml-8"></div>
+    <div class="tech-line w-full ml-8"></div>
+</div>
+<div class="absolute bottom-16 right-0 w-1/3 md:w-1/4 space-y-6 opacity-60 pointer-events-none flex flex-col items-end hidden md:flex">
+    <div class="tech-line w-1/2 mr-8"></div>
+    <div class="tech-line w-3/4 mr-8"></div>
+    <div class="tech-line w-full mr-8"></div>
 </div>
 @endsection

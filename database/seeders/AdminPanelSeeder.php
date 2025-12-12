@@ -15,19 +15,25 @@ class AdminPanelSeeder extends Seeder
      */
     public function run(): void
     {
-        // Create Admin User
-        $admin = User::create([
-            'name' => 'Admin User',
-            'email' => 'admin@technavi.com',
-            'password' => Hash::make('admin123'),
-            'role' => 'admin',
-            'phone' => '+1234567890',
-            'bio' => 'System Administrator - Managing Technavi PC Building Platform',
-            'is_active' => true,
-            'email_verified_at' => now(),
-        ]);
+        // Create or get Admin User
+        $admin = User::firstOrCreate(
+            ['email' => 'admin@technavi.com'],
+            [
+                'name' => 'Admin User',
+                'password' => Hash::make('admin123'),
+                'role' => 'admin',
+                'phone' => '+1234567890',
+                'bio' => 'System Administrator - Managing Technavi PC Building Platform',
+                'is_active' => true,
+                'email_verified_at' => now(),
+            ]
+        );
 
-        echo "✓ Admin user created: admin@technavi.com\n";
+        echo "✓ Admin user ready: admin@technavi.com\n";
+
+        // Clear existing data to avoid duplicates
+        Tutorial::truncate();
+        LibraryPart::truncate();
 
         // Create Sample Tutorials
         $tutorials = [
@@ -107,7 +113,7 @@ class AdminPanelSeeder extends Seeder
             // CPUs
             [
                 'name' => 'Intel Core i9-14900K',
-                'category' => 'CPU',
+                'category' => 'CORE COMPONENTS',
                 'description' => 'Flagship processor with 24 cores (8P+16E), 32 threads, up to 6.0 GHz boost clock. Ideal for high-end gaming and content creation.',
                 'specifications' => [
                     'Cores' => '24 (8P+16E)',
@@ -128,7 +134,7 @@ class AdminPanelSeeder extends Seeder
             ],
             [
                 'name' => 'AMD Ryzen 9 7950X',
-                'category' => 'CPU',
+                'category' => 'CORE COMPONENTS',
                 'description' => '16-core, 32-thread processor with Zen 4 architecture. Excellent for productivity and gaming with 5.7 GHz boost.',
                 'specifications' => [
                     'Cores' => '16',
@@ -150,7 +156,7 @@ class AdminPanelSeeder extends Seeder
             // Graphics Cards
             [
                 'name' => 'NVIDIA GeForce RTX 4080',
-                'category' => 'Graphics Card',
+                'category' => 'GRAPHICS & PERFORMANCE',
                 'description' => 'High-performance GPU with 16GB GDDR6X memory. Perfect for 4K gaming and ray tracing.',
                 'specifications' => [
                     'VRAM' => '16 GB GDDR6X',
@@ -170,7 +176,7 @@ class AdminPanelSeeder extends Seeder
             ],
             [
                 'name' => 'AMD Radeon RX 7900 XTX',
-                'category' => 'Graphics Card',
+                'category' => 'GRAPHICS & PERFORMANCE',
                 'description' => 'Flagship RDNA 3 GPU with 24GB memory. Exceptional 4K performance with FSR support.',
                 'specifications' => [
                     'VRAM' => '24 GB GDDR6',
@@ -191,7 +197,7 @@ class AdminPanelSeeder extends Seeder
             // Motherboards
             [
                 'name' => 'ASUS ROG Strix Z790-E Gaming',
-                'category' => 'Motherboard',
+                'category' => 'CORE COMPONENTS',
                 'description' => 'Premium ATX motherboard with robust VRM, PCIe 5.0 support, DDR5 memory, and WiFi 6E.',
                 'specifications' => [
                     'Form Factor' => 'ATX',
@@ -212,7 +218,7 @@ class AdminPanelSeeder extends Seeder
             ],
             [
                 'name' => 'MSI MAG B650 Tomahawk',
-                'category' => 'Motherboard',
+                'category' => 'CORE COMPONENTS',
                 'description' => 'Mid-range AM5 motherboard with excellent VRM cooling and comprehensive feature set.',
                 'specifications' => [
                     'Form Factor' => 'ATX',
@@ -234,7 +240,7 @@ class AdminPanelSeeder extends Seeder
             // RAM
             [
                 'name' => 'Corsair Vengeance DDR5 32GB (2x16GB)',
-                'category' => 'Memory',
+                'category' => 'CORE COMPONENTS',
                 'description' => 'High-performance DDR5 RAM at 6000MHz with low latency. Optimized for Intel and AMD platforms.',
                 'specifications' => [
                     'Capacity' => '32GB (2x16GB)',
@@ -254,7 +260,7 @@ class AdminPanelSeeder extends Seeder
             ],
             [
                 'name' => 'G.Skill Trident Z5 RGB 64GB (2x32GB)',
-                'category' => 'Memory',
+                'category' => 'CORE COMPONENTS',
                 'description' => 'Premium DDR5 memory with customizable RGB lighting and high speeds for enthusiast builds.',
                 'specifications' => [
                     'Capacity' => '64GB (2x32GB)',
@@ -275,7 +281,7 @@ class AdminPanelSeeder extends Seeder
             // Storage
             [
                 'name' => 'Samsung 990 PRO 2TB NVMe SSD',
-                'category' => 'Storage',
+                'category' => 'CORE COMPONENTS',
                 'description' => 'Top-tier PCIe 4.0 NVMe SSD with exceptional read/write speeds. Perfect for gaming and professional work.',
                 'specifications' => [
                     'Capacity' => '2TB',
@@ -295,7 +301,7 @@ class AdminPanelSeeder extends Seeder
             ],
             [
                 'name' => 'WD Black SN850X 1TB NVMe SSD',
-                'category' => 'Storage',
+                'category' => 'CORE COMPONENTS',
                 'description' => 'Gaming-focused PCIe 4.0 SSD with Game Mode 2.0 for optimized performance.',
                 'specifications' => [
                     'Capacity' => '1TB',
@@ -316,7 +322,7 @@ class AdminPanelSeeder extends Seeder
             // Power Supplies
             [
                 'name' => 'Corsair RM850x 850W 80+ Gold',
-                'category' => 'Power Supply',
+                'category' => 'CORE COMPONENTS',
                 'description' => 'Fully modular PSU with 80+ Gold efficiency, quiet operation, and 10-year warranty.',
                 'specifications' => [
                     'Wattage' => '850W',
@@ -336,7 +342,7 @@ class AdminPanelSeeder extends Seeder
             ],
             [
                 'name' => 'Seasonic FOCUS GX-1000 1000W 80+ Gold',
-                'category' => 'Power Supply',
+                'category' => 'CORE COMPONENTS',
                 'description' => 'High-wattage fully modular PSU ideal for high-end multi-GPU systems.',
                 'specifications' => [
                     'Wattage' => '1000W',
@@ -354,10 +360,92 @@ class AdminPanelSeeder extends Seeder
                 'is_available' => true,
                 'stock_quantity' => 22,
             ],
+            // Peripherals
+            [
+                'name' => 'Logitech G Pro X Superlight',
+                'category' => 'PERIPHERAL DEVICES',
+                'description' => 'Ultra-lightweight wireless gaming mouse with HERO 25K sensor. Only 63 grams with up to 70 hours of battery life.',
+                'specifications' => [
+                    'Weight' => '63g',
+                    'Sensor' => 'HERO 25K',
+                    'DPI' => 'Up to 25,600',
+                    'Battery Life' => 'Up to 70 hours',
+                    'Connection' => 'LIGHTSPEED Wireless',
+                    'Buttons' => '5 programmable',
+                ],
+                'manufacturer' => 'Logitech',
+                'model_number' => 'G-PPD-003-WL',
+                'price' => 149.99,
+                'currency' => 'USD',
+                'is_featured' => true,
+                'is_available' => true,
+                'stock_quantity' => 42,
+            ],
+            [
+                'name' => 'Keychron Q1 Pro',
+                'category' => 'PERIPHERAL DEVICES',
+                'description' => 'Premium wireless mechanical keyboard with QMK/VIA support, hot-swappable switches, and RGB backlighting.',
+                'specifications' => [
+                    'Layout' => '75% (84 keys)',
+                    'Connectivity' => 'Wireless/Wired',
+                    'Battery' => '4000mAh',
+                    'Hot-swap' => 'Yes',
+                    'Backlighting' => 'RGB',
+                    'Frame' => 'Aluminum CNC',
+                ],
+                'manufacturer' => 'Keychron',
+                'model_number' => 'Q1-PRO-A',
+                'price' => 199.99,
+                'currency' => 'USD',
+                'is_featured' => false,
+                'is_available' => true,
+                'stock_quantity' => 28,
+            ],
+            // Networking
+            [
+                'name' => 'TP-Link AX6000 WiFi 6 Router',
+                'category' => 'NETWORK & CONNECTIVITY',
+                'description' => 'Next-gen WiFi 6 router with 8 streams for ultra-fast connectivity. Supports up to 200+ devices simultaneously.',
+                'specifications' => [
+                    'WiFi Standard' => 'WiFi 6 (802.11ax)',
+                    'Speed' => 'AX6000 (4804 + 1148 Mbps)',
+                    'Antennas' => '8 High-Gain',
+                    'Ports' => '1x 2.5G WAN, 8x Gigabit LAN',
+                    'USB' => '1x USB 3.0, 1x USB 2.0',
+                    'Coverage' => 'Up to 3,500 sq ft',
+                ],
+                'manufacturer' => 'TP-Link',
+                'model_number' => 'Archer AX6000',
+                'price' => 249.99,
+                'currency' => 'USD',
+                'is_featured' => true,
+                'is_available' => true,
+                'stock_quantity' => 31,
+            ],
+            [
+                'name' => 'NETGEAR Nighthawk 8-Port Switch',
+                'category' => 'NETWORK & CONNECTIVITY',
+                'description' => 'Unmanaged network switch with 8 Gigabit Ethernet ports for reliable wired connections.',
+                'specifications' => [
+                    'Ports' => '8x Gigabit Ethernet',
+                    'Speed' => '10/100/1000 Mbps',
+                    'Switching Capacity' => '16 Gbps',
+                    'Power' => 'External',
+                    'Fanless' => 'Yes (Silent)',
+                    'Metal Case' => 'Yes',
+                ],
+                'manufacturer' => 'NETGEAR',
+                'model_number' => 'GS308',
+                'price' => 29.99,
+                'currency' => 'USD',
+                'is_featured' => false,
+                'is_available' => true,
+                'stock_quantity' => 67,
+            ],
             // CPU Coolers
             [
                 'name' => 'Noctua NH-D15 chromax.black',
-                'category' => 'Cooling',
+                'category' => 'EXTERNAL DEVICES',
                 'description' => 'Premium dual-tower air cooler with exceptional cooling performance and low noise.',
                 'specifications' => [
                     'Type' => 'Air Cooler',
@@ -377,7 +465,7 @@ class AdminPanelSeeder extends Seeder
             ],
             [
                 'name' => 'NZXT Kraken X63 280mm AIO',
-                'category' => 'Cooling',
+                'category' => 'EXTERNAL DEVICES',
                 'description' => 'All-in-one liquid cooler with RGB infinity mirror pump design and CAM software control.',
                 'specifications' => [
                     'Type' => 'AIO Liquid Cooler',
@@ -398,7 +486,7 @@ class AdminPanelSeeder extends Seeder
             // PC Case
             [
                 'name' => 'Lian Li O11 Dynamic EVO',
-                'category' => 'Case',
+                'category' => 'EXTERNAL DEVICES',
                 'description' => 'Premium mid-tower case with dual-chamber design, excellent airflow, and tempered glass panels.',
                 'specifications' => [
                     'Form Factor' => 'Mid Tower',

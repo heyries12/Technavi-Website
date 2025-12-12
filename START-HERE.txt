@@ -1,0 +1,69 @@
+================================================================================
+                          TECHNAVI - START HERE!
+================================================================================
+
+IMPORTANT: If you copied this project from another computer, you MUST follow
+these steps. Just extracting the ZIP file is NOT enough!
+
+================================================================================
+                    ⚠️ "DATABASE NOT FOUND" ERROR? ⚠️
+================================================================================
+
+This is NORMAL for new installations! Here's the quick fix:
+
+STEP 1: Create the database
+----------------------------
+Open MySQL and run:
+    CREATE DATABASE technavi;
+
+STEP 2: Edit .env file
+----------------------
+Change this line:
+    DB_PASSWORD=
+To your actual MySQL password:
+    DB_PASSWORD=your_password_here
+
+STEP 3: Run migrations
+----------------------
+    php artisan migrate
+
+STEP 4: Start server
+--------------------
+    php artisan serve
+
+Visit: http://127.0.0.1:8000
+
+================================================================================
+                         FULL SETUP INSTRUCTIONS
+================================================================================
+
+For complete step-by-step instructions, see:
+    📄 QUICK-START.md       - Quick 5-minute setup guide
+    📄 DEPLOYMENT-GUIDE.md  - Detailed deployment instructions
+    📄 README.md            - Project overview
+
+================================================================================
+                             AUTOMATED SETUP
+================================================================================
+
+Windows users:
+    Double-click: setup.bat
+
+Mac/Linux users:
+    chmod +x setup.sh
+    ./setup.sh
+
+Then follow the on-screen instructions.
+
+================================================================================
+                         NEED HELP? CHECK THESE:
+================================================================================
+
+❌ Database not found → Create database first (see STEP 1 above)
+❌ Access denied      → Wrong MySQL password in .env file
+❌ Class not found    → Run: composer install
+❌ Assets not loading → Run: npm install && npm run build
+
+================================================================================
+Last Updated: December 2025
+================================================================================

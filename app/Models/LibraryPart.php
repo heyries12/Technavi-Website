@@ -44,8 +44,18 @@ class LibraryPart extends Model
             'is_featured' => 'boolean',
             'is_available' => 'boolean',
             'price' => 'decimal:2',
-            'stock_quantity' => 'integer',
         ];
+    }
+
+    /**
+     * Get the formatted price.
+     */
+    public function getFormattedPriceAttribute()
+    {
+        if ($this->price) {
+            return $this->currency . ' ' . number_format($this->price, 2);
+        }
+        return null;
     }
 
     /**
@@ -95,28 +105,6 @@ class LibraryPart extends Model
     }
 
     /**
-     * Get the formatted price with currency symbol.
-     */
-    public function getFormattedPriceAttribute()
-    {
-        if (!$this->price) {
-            return 'N/A';
-        }
-
-        $currencySymbols = [
-            'USD' => '$',
-            'EUR' => '€',
-            'GBP' => '£',
-            'JPY' => '¥',
-            'PHP' => '₱',
-        ];
-
-        $symbol = $currencySymbols[$this->currency] ?? $this->currency . ' ';
-
-        return $symbol . number_format($this->price, 2);
-    }
-
-    /**
      * Toggle the featured status.
      */
     public function toggleFeatured()
@@ -132,11 +120,4 @@ class LibraryPart extends Model
         $this->update(['is_available' => !$this->is_available]);
     }
 
-    /**
-     * Check if the part is in stock.
-     */
-    public function isInStock()
-    {
-        return $this->is_available && $this->stock_quantity > 0;
-    }
 }

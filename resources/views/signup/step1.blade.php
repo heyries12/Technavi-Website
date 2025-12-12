@@ -1,16 +1,27 @@
-@extends('layouts.main')
+@extends('layouts.app')
 
-@section('page-content')
+@section('wrapper-class', 'bg-slate-900 min-h-screen flex items-center justify-center p-4 overflow-hidden relative selection:bg-cyan-500 selection:text-white')
+
+@section('ambient-lights')
+<div class="ambient-light bg-blue-500 w-[500px] h-[500px] -top-24 -left-24" style="animation-delay: 0s;"></div>
+<div class="ambient-light bg-teal-400 w-[600px] h-[600px] -bottom-24 -right-24" style="animation-delay: 2s;"></div>
+<div class="ambient-light bg-indigo-500 w-[800px] h-[400px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-20"></div>
+@endsection
+
+@section('main-class', '')
+
+@section('content')
+<main class="glass-card w-full max-w-[420px] rounded-3xl p-8 md:p-10 relative overflow-hidden group">
     <div class="absolute inset-0 bg-gradient-to-tr from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none">
     </div>
 
-    <!-- Logo Section -->
+    
     <div class="flex flex-col items-center mb-8 relative z-10">
         <div class="flex items-center gap-3 mb-6">
             <x-logo />
         </div>
 
-        <!-- Subtle Divider with nice spacing -->
+       
         <div class="w-full h-px bg-gradient-to-r from-transparent via-white/20 to-transparent mb-8"></div>
 
         <div class="text-center space-y-2">
@@ -19,7 +30,7 @@
         </div>
     </div>
 
-    <!-- Form Section -->
+
     <form action="{{ route('signup.process1') }}" method="POST" class="space-y-5 relative z-10">
         @csrf
 
@@ -56,7 +67,7 @@
         </button>
     </form>
 
-    <!-- Login Link -->
+  
     <div class="mt-6 text-center relative z-10">
         <p class="text-slate-400 text-sm">
             Already have an account?
@@ -66,10 +77,13 @@
         </p>
     </div>
 
-    <!-- Footer Lines -->
+
     <div class="mt-8 flex items-center justify-center gap-4 opacity-50">
         <div class="h-px w-12 bg-gradient-to-r from-transparent to-white/30"></div>
         <div class="w-1.5 h-1.5 rounded-full bg-white/30"></div>
         <div class="h-px w-12 bg-gradient-to-l from-transparent to-white/30"></div>
     </div>
+</main>
+
+@include('components.copyright')
 @endsection
