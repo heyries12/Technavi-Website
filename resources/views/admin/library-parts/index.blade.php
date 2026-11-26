@@ -86,7 +86,7 @@
                 <!-- Image -->
                 <div class="relative h-48 bg-slate-900 overflow-hidden flex items-center justify-center">
                     @if($part->image_path)
-                        <img src="{{ Storage::url($part->image_path) }}" 
+                        <img src="{{ $part->image_url }}"
                              alt="{{ $part->name }}" 
                              class="max-h-full max-w-full object-contain p-4 group-hover:scale-105 transition-transform duration-300">
                     @else

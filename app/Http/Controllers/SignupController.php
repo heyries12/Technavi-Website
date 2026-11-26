@@ -6,10 +6,33 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\Password as PasswordRule;
 use App\Models\User;
 
 class SignupController extends Controller
 {
+    private const STUDENT_COURSES = [
+        'BS Computer Science',
+        'BS Information Technology',
+        'BS Information Systems',
+        'BS Computer Engineering',
+        'BS Electronics Engineering',
+        'BS Cybersecurity',
+        'BS Data Science',
+        'Associate in Computer Technology',
+        'Other Computing Program',
+    ];
+
+    private const YEAR_LEVELS = [
+        '1st Year',
+        '2nd Year',
+        '3rd Year',
+        '4th Year',
+        '5th Year',
+        'Graduate / Postgraduate',
+    ];
+
     /**
      * Display Step 1: Name entry
      *
@@ -96,7 +119,10 @@ class SignupController extends Controller
             return redirect()->route('signup.step2');
         }
 
-        return view('signup.student-form');
+        return view('signup.student-form', [
+            'courses' => self::STUDENT_COURSES,
+            'yearLevels' => self::YEAR_LEVELS,
+        ]);
     }
 
     /**
@@ -108,10 +134,11 @@ class SignupController extends Controller
     public function processStudentForm(Request $request)
     {
         $validator = Validator::make($request->all(), [
-            'name' => 'required|max:255',
-            'email' => 'required|email|unique:users',
-            'course_year' => 'required|max:255',
-            'password' => 'required|min:8|confirmed',
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'email', 'unique:users,email'],
+            'course' => ['required', Rule::in(self::STUDENT_COURSES)],
+            'year_level' => ['required', Rule::in(self::YEAR_LEVELS)],
+            'password' => ['required', 'confirmed', PasswordRule::defaults()],
         ]);
 
         if ($validator->fails()) {
@@ -126,11 +153,15 @@ class SignupController extends Controller
             'email' => $request->input('email'),
             'password' => Hash::make($request->input('password')),
             'role' => 'user',
-            'bio' => $request->input('course_year'),
+            'bio' => $request->input('course').' - '.$request->input('year_level'),
         ]);
 
         // Log the user in
         Auth::login($user);
+
+        // Rotate the session identifier after authentication while keeping wizard state.
+        $request->session()->migrate(true);
+        $request->session()->forget('signup');
 
         return redirect()->route('signup.success');
     }
@@ -198,9 +229,9 @@ class SignupController extends Controller
     public function processStep4(Request $request)
     {
         $validator = Validator::make($request->all(), [
-            'professional_name' => 'required|string|max:255',
-            'professional_email' => 'required|email|unique:users,email',
-            'professional_password' => 'required|string|min:6',
+            'professional_name' => ['required', 'string', 'max:255'],
+            'professional_email' => ['required', 'email', 'unique:users,email'],
+            'professional_password' => ['required', PasswordRule::defaults()],
         ]);
 
         if ($validator->fails()) {
@@ -224,6 +255,16 @@ class SignupController extends Controller
      */
     public function showStep5()
     {
+        if (session('signup.role') !== 'professional' ||
+            ! session()->has([
+                'signup.professional_name',
+                'signup.professional_email',
+                'signup.professional_password',
+            ])) {
+            return redirect()->route('signup.step2')
+                ->with('auth_notice', 'Please choose your account type before continuing.');
+        }
+
         return view('signup.step5');
     }
 
@@ -236,7 +277,7 @@ class SignupController extends Controller
     public function processStep5(Request $request)
     {
         $validator = Validator::make($request->all(), [
-            'password' => 'required|string|min:6',
+            'password' => ['required', 'string', 'min:8'],
             'degree' => 'required|string|max:255',
             'certification_file' => 'nullable|file|mimes:pdf,jpg,jpeg,png,doc,docx|max:5120',
         ]);
@@ -278,6 +319,9 @@ class SignupController extends Controller
 
         // Log the user in
         Auth::login($user);
+
+        // Prevent session fixation without invalidating the current CSRF token.
+        $request->session()->migrate(true);
 
         // Clear signup session data
         $request->session()->forget('signup');

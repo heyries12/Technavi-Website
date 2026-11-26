@@ -9,13 +9,15 @@ use App\Http\Controllers\CoreComponentsController;
 use App\Http\Controllers\PeripheralController;
 use App\Http\Controllers\TutorialController;
 use App\Http\Controllers\SearchController;
+use App\Http\Controllers\GoogleAuthController;
+use App\Http\Controllers\PasswordController;
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\TutorialController as AdminTutorialController;
 use App\Http\Controllers\Admin\LibraryPartController;
 
-// Root route - Signup landing page (Step 1)
-Route::get('/', [SignupController::class, 'showStep1'])->name('home');
+// Public landing page. Registration remains available at /signup.
+Route::get('/', [HomeController::class, 'index'])->name('home');
 
 // Home page route
 Route::get('/home', [HomeController::class, 'index'])->name('home.page');
@@ -68,6 +70,16 @@ Route::prefix('parts')->name('parts.')->group(function () {
 Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
 Route::post('/login', [LoginController::class, 'login'])->name('login.submit');
 Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
+
+// Password recovery
+Route::get('/forgot-password', [PasswordController::class, 'request'])->name('password.request');
+Route::post('/forgot-password', [PasswordController::class, 'email'])->name('password.email');
+Route::get('/reset-password/{token}', [PasswordController::class, 'reset'])->name('password.reset');
+Route::post('/reset-password', [PasswordController::class, 'update'])->name('password.update');
+
+// Google authentication
+Route::get('/auth/google', [GoogleAuthController::class, 'redirect'])->name('auth.google.redirect');
+Route::get('/auth/google/callback', [GoogleAuthController::class, 'callback'])->name('auth.google.callback');
 
 // Signup wizard routes
 Route::prefix('signup')->group(function () {

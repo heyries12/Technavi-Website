@@ -318,7 +318,7 @@ class LibraryPartSeeder extends Seeder
         foreach ($libraryParts as $partData) {
             // Generate slug from name
             $partData['slug'] = Str::slug($partData['name']);
-            LibraryPart::create($partData);
+            LibraryPart::updateOrCreate(['slug' => $partData['slug']], $partData);
         }
         
         $this->command->info('Library parts seeded successfully!');

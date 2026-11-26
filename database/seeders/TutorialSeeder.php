@@ -271,7 +271,7 @@ class TutorialSeeder extends Seeder
         foreach ($tutorials as $tutorialData) {
             // Generate slug from title
             $tutorialData['slug'] = Str::slug($tutorialData['title']);
-            Tutorial::create($tutorialData);
+            Tutorial::updateOrCreate(['slug' => $tutorialData['slug']], $tutorialData);
         }
         
         $this->command->info('Tutorials seeded successfully!');

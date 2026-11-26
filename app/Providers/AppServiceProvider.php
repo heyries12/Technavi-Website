@@ -2,7 +2,9 @@
 
 namespace App\Providers;
 
+use Illuminate\Validation\Rules\Password;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Facades\URL;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -19,6 +21,13 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        if ($this->app->isProduction()) {
+            URL::forceScheme('https');
+        }
+
+        Password::defaults(fn () => Password::min(8)
+            ->mixedCase()
+            ->numbers()
+            ->symbols());
     }
 }

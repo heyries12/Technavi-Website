@@ -24,7 +24,7 @@ class LibraryPartsController extends Controller
                     'name' => $part->name,
                     'fullName' => $part->name,
                     'category' => $part->category,
-                    'image' => $part->image_path ? asset('storage/' . $part->image_path) : '/images/components/' . strtolower(str_replace(' ', '-', $part->name)) . '.png',
+                    'image' => $part->image_url,
                     'description' => $part->description ?? 'No description available.',
                     'function' => $part->description ? substr($part->description, 0, 150) : 'Essential computer component',
                 ];
@@ -50,7 +50,7 @@ class LibraryPartsController extends Controller
                     'name' => $part->name,
                     'fullName' => $part->name,
                     'category' => $part->category,
-                    'image' => $part->image_path ? asset('storage/' . $part->image_path) : '/images/components/' . strtolower(str_replace(' ', '-', $part->name)) . '.png',
+                    'image' => $part->image_url,
                     'description' => $part->description ?? 'No description available.',
                     'function' => $part->description ? substr($part->description, 0, 150) : 'High-performance graphics component',
                 ];
@@ -76,7 +76,7 @@ class LibraryPartsController extends Controller
                     'name' => $part->name,
                     'fullName' => $part->name,
                     'category' => $part->category,
-                    'image' => $part->image_path ? asset('storage/' . $part->image_path) : '/images/components/' . strtolower(str_replace(' ', '-', $part->name)) . '.png',
+                    'image' => $part->image_url,
                     'description' => $part->description ?? 'No description available.',
                     'function' => $part->description ? substr($part->description, 0, 150) : 'Peripheral device for enhanced functionality',
                 ];
@@ -102,7 +102,7 @@ class LibraryPartsController extends Controller
                     'name' => $part->name,
                     'fullName' => $part->name,
                     'category' => $part->category,
-                    'image' => $part->image_path ? asset('storage/' . $part->image_path) : '/images/components/' . strtolower(str_replace(' ', '-', $part->name)) . '.png',
+                    'image' => $part->image_url,
                     'description' => $part->description ?? 'No description available.',
                     'function' => $part->description ? substr($part->description, 0, 150) : 'Network connectivity component',
                 ];
@@ -128,7 +128,7 @@ class LibraryPartsController extends Controller
                     'name' => $part->name,
                     'fullName' => $part->name,
                     'category' => $part->category,
-                    'image' => $part->image_path ? asset('storage/' . $part->image_path) : '/images/components/' . strtolower(str_replace(' ', '-', $part->name)) . '.png',
+                    'image' => $part->image_url,
                     'description' => $part->description ?? 'No description available.',
                     'function' => $part->description ? substr($part->description, 0, 150) : 'External device component',
                 ];

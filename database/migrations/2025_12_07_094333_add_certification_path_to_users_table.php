@@ -15,8 +15,6 @@ return new class extends Migration
             // Add certification_path column
             $table->string('certification_path', 255)->nullable()->after('avatar_path');
             
-            // Update role enum to include 'professional'
-            $table->enum('role', ['user', 'admin', 'professional'])->default('user')->change();
         });
     }
 
@@ -28,9 +26,6 @@ return new class extends Migration
         Schema::table('users', function (Blueprint $table) {
             // Drop certification_path column
             $table->dropColumn('certification_path');
-            
-            // Revert role enum back to original values
-            $table->enum('role', ['user', 'admin'])->default('user')->change();
         });
     }
 };

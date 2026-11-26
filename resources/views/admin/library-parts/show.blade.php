@@ -62,7 +62,7 @@
             <div class="bg-slate-800 border border-slate-700 rounded-lg p-6">
                 <div class="aspect-square bg-slate-900 rounded-lg overflow-hidden flex items-center justify-center">
                     @if($part->image_path)
-                        <img src="{{ Storage::url($part->image_path) }}" 
+                        <img src="{{ $part->image_url }}"
                              alt="{{ $part->name }}" 
                              class="max-h-full max-w-full object-contain p-8">
                     @else

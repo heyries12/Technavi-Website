@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class LibraryPart extends Model
@@ -56,6 +57,22 @@ class LibraryPart extends Model
             return $this->currency . ' ' . number_format($this->price, 2);
         }
         return null;
+    }
+
+    /**
+     * Resolve both uploaded images and repository-backed seed images.
+     */
+    public function getImageUrlAttribute(): string
+    {
+        if (! $this->image_path) {
+            return asset('images/components/'.Str::slug($this->name).'.png');
+        }
+
+        if (Str::startsWith($this->image_path, ['/images/', 'images/'])) {
+            return asset(ltrim($this->image_path, '/'));
+        }
+
+        return Storage::disk('public')->url($this->image_path);
     }
 
     /**

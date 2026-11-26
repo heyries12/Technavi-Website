@@ -79,7 +79,7 @@
                 </label>
                 @if($part->image_path)
                     <div class="mb-3">
-                        <img src="{{ Storage::url($part->image_path) }}" 
+                        <img src="{{ $part->image_url }}"
                              alt="{{ $part->name }}" 
                              class="h-32 w-auto rounded-lg border-2 border-slate-700 object-contain bg-slate-900 p-2">
                         <p class="text-sm text-gray-400 mt-2">Current image</p>
