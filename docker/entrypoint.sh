@@ -11,6 +11,11 @@ chown -R www-data:www-data storage bootstrap/cache
 php artisan package:discover --ansi
 php artisan storage:link --force
 php artisan migrate --force
+
+if [ "${SEED_DATABASE:-false}" = "true" ]; then
+    php artisan db:seed --force
+fi
+
 php artisan config:cache
 php artisan view:cache
 
