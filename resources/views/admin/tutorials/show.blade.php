@@ -60,7 +60,7 @@
                     class="w-full h-full">
                 </iframe>
             @elseif($tutorial->thumbnail_path)
-                <img src="{{ Storage::url($tutorial->thumbnail_path) }}" 
+                        <img src="{{ $tutorial->thumbnail_url ?: asset('images/tutorial-fallback.png') }}"
                      alt="{{ $tutorial->title }}" 
                      class="w-full h-full object-cover">
             @else

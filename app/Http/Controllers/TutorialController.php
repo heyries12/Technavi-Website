@@ -42,8 +42,12 @@ class TutorialController extends Controller
                 'category' => $tutorial->category, // Keep original case from database
                 'difficulty_level' => $tutorial->difficulty_level,
                 'duration' => $tutorial->formatted_duration,
-                'thumbnail_path' => $tutorial->thumbnail_path,
-                'custom_thumbnail' => $tutorial->thumbnail_path ? asset('storage/' . $tutorial->thumbnail_path) : null,
+                'thumbnail' => $tutorial->thumbnail_url
+                    ?: "https://img.youtube.com/vi/{$tutorial->video_id}/maxresdefault.jpg",
+                'thumbnail_fallbacks' => [
+                    "https://img.youtube.com/vi/{$tutorial->video_id}/hqdefault.jpg",
+                    asset('images/tutorial-fallback.png'),
+                ],
                 'section' => ($index < $section1Count) ? 1 : 2,
             ];
         })->values()->toArray();

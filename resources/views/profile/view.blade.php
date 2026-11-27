@@ -55,9 +55,9 @@
                 <div class="flex flex-col md:flex-row items-center gap-6 pb-6 border-b-2 border-slate-200">
                     <div class="relative">
                         <div class="w-48 h-48 bg-gradient-to-br from-cyan-400 to-blue-600 rounded-full flex items-center justify-center shadow-lg shadow-cyan-500/30 overflow-hidden">
-                            @if(auth()->user()->profile_picture)
-                                <img src="{{ asset('storage/' . auth()->user()->profile_picture) }}"
-                                     alt="Profile Picture"
+                            @if(auth()->user()->profile_image_url)
+                                <img src="{{ auth()->user()->profile_image_url }}"
+                                     alt="{{ auth()->user()->name }} profile picture"
                                      class="w-full h-full object-cover">
                             @else
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-24 w-24 text-white" viewBox="0 0 20 20" fill="currentColor">

@@ -41,9 +41,9 @@
             <div class="bg-slate-800 border border-slate-700 rounded-lg p-6">
                 <div class="text-center">
                     <div class="w-32 h-32 mx-auto bg-gradient-to-br from-cyan-400 to-blue-500 rounded-full flex items-center justify-center mb-4">
-                        @if($user->avatar_path)
-                            <img src="{{ Storage::url($user->avatar_path) }}" 
-                                 alt="{{ $user->name }}" 
+                        @if($user->profile_image_url)
+                            <img src="{{ $user->profile_image_url }}"
+                                 alt="{{ $user->name }} profile picture"
                                  class="w-full h-full rounded-full object-cover">
                         @else
                             <span class="text-white text-4xl font-bold">{{ substr($user->name, 0, 1) }}</span>

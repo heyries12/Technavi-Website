@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class Tutorial extends Model
@@ -112,6 +113,26 @@ class Tutorial extends Model
         } else {
             return "{$minutes}m";
         }
+    }
+
+    public function getThumbnailUrlAttribute(): ?string
+    {
+        if (! $this->thumbnail_path) {
+            return null;
+        }
+
+        if (Str::startsWith($this->thumbnail_path, ['/images/', 'images/'])) {
+            $relativePath = ltrim($this->thumbnail_path, '/');
+            $absolutePath = public_path($relativePath);
+
+            return is_file($absolutePath) && filesize($absolutePath) > 0
+                ? asset($relativePath)
+                : null;
+        }
+
+        return Storage::disk('public')->exists($this->thumbnail_path)
+            ? Storage::disk('public')->url($this->thumbnail_path)
+            : null;
     }
 
     /**

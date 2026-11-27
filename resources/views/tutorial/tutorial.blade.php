@@ -18,6 +18,10 @@
     }
 
     .video-card {
+        width: 100%;
+        padding: 0;
+        color: inherit;
+        text-align: left;
         background: rgba(30, 41, 59, 0.6);
         backdrop-filter: blur(12px);
         border: 1px solid rgba(255, 255, 255, 0.05);
@@ -34,6 +38,12 @@
         border-color: rgba(59, 130, 246, 0.3);
     }
 
+    .video-card:focus-visible {
+        outline: 2px solid #57d5ff;
+        outline-offset: 3px;
+        border-color: rgba(87, 213, 255, 0.55);
+    }
+
     .video-card.expanded {
         transform: scale(1.05);
         z-index: 50;
@@ -43,7 +53,8 @@
 
     .video-thumbnail {
         width: 100%;
-        height: 200px;
+        height: auto;
+        aspect-ratio: 16 / 9;
         object-fit: cover;
         transition: transform 0.4s ease;
     }
@@ -76,14 +87,14 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        opacity: 0;
+        opacity: 0.82;
         transition: opacity 0.3s ease;
         z-index: 20;
         pointer-events: none;
     }
 
     .video-card:hover .play-icon {
-        opacity: 1;
+        opacity: 0.98;
     }
 
     .video-card.expanded .play-icon {
@@ -123,7 +134,7 @@
 
     .grid-container {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
         gap: 2rem;
         margin-bottom: 3rem;
     }
@@ -385,16 +396,25 @@
         <div class="grid-container" id="section1">
             @foreach($videos as $index => $video)
                 @if($index < ceil(count($videos) / 2))
-                <div class="video-card rounded-2xl group"
+                <button type="button"
+                     class="video-card rounded-2xl group"
                      data-video-id="{{ $video['id'] }}"
+                     data-video-title="{{ $video['title'] }}"
                      data-category="{{ $video['category'] }}"
-                     onclick="openVideoModal('{{ $video['id'] }}')">
+                     aria-label="Play {{ $video['title'] }}"
+                     onclick="openVideoModal(this.dataset.videoId, this.dataset.videoTitle)">
                     
                     <div class="relative overflow-hidden">
-                        <img src="{{ isset($video['custom_thumbnail']) ? $video['custom_thumbnail'] : 'https://img.youtube.com/vi/' . $video['id'] . '/maxresdefault.jpg' }}"
+                        <img src="{{ $video['thumbnail'] }}"
                              alt="{{ $video['title'] }}"
                              class="video-thumbnail"
-                             loading="lazy">
+                             width="1280"
+                             height="720"
+                             loading="lazy"
+                             decoding="async"
+                             data-fallbacks='@json($video['thumbnail_fallbacks'])'
+                             data-fallback-index="0"
+                             onerror="useNextImageFallback(this)">
                         <div class="video-overlay"></div>
                         <div class="play-icon">
                             <i class="fa-solid fa-play text-white text-2xl ml-1"></i>
@@ -418,7 +438,7 @@
                             <span class="font-semibold">YouTube Tutorial</span>
                         </div>
                     </div>
-                </div>
+                </button>
                 @endif
             @endforeach
         </div>
@@ -453,16 +473,25 @@
         <div class="grid-container" id="section2">
             @foreach($videos as $index => $video)
                 @if($index >= ceil(count($videos) / 2))
-                <div class="video-card rounded-2xl group"
+                <button type="button"
+                     class="video-card rounded-2xl group"
                      data-video-id="{{ $video['id'] }}"
+                     data-video-title="{{ $video['title'] }}"
                      data-category="{{ $video['category'] }}"
-                     onclick="openVideoModal('{{ $video['id'] }}')">
+                     aria-label="Play {{ $video['title'] }}"
+                     onclick="openVideoModal(this.dataset.videoId, this.dataset.videoTitle)">
                     
                     <div class="relative overflow-hidden">
-                        <img src="{{ isset($video['custom_thumbnail']) ? $video['custom_thumbnail'] : 'https://img.youtube.com/vi/' . $video['id'] . '/maxresdefault.jpg' }}"
+                        <img src="{{ $video['thumbnail'] }}"
                              alt="{{ $video['title'] }}"
                              class="video-thumbnail"
-                             loading="lazy">
+                             width="1280"
+                             height="720"
+                             loading="lazy"
+                             decoding="async"
+                             data-fallbacks='@json($video['thumbnail_fallbacks'])'
+                             data-fallback-index="0"
+                             onerror="useNextImageFallback(this)">
                         <div class="video-overlay"></div>
                         <div class="play-icon">
                             <i class="fa-solid fa-play text-white text-2xl ml-1"></i>
@@ -486,7 +515,7 @@
                             <span class="font-semibold">YouTube Tutorial</span>
                         </div>
                     </div>
-                </div>
+                </button>
                 @endif
             @endforeach
         </div>
@@ -510,9 +539,10 @@
 
 @section('modal')
 <!-- Video Modal -->
-<div id="videoModal" class="video-modal">
+<div id="videoModal" class="video-modal" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle">
     <div class="modal-backdrop" onclick="closeVideoModal()"></div>
     <div class="modal-content">
+        <h2 id="videoModalTitle" class="sr-only">Video tutorial</h2>
         <button class="modal-close" onclick="closeVideoModal()" aria-label="Close video">
             <i class="fa-solid fa-times"></i>
         </button>
@@ -526,10 +556,25 @@
     const modal = document.getElementById('videoModal');
     const iframe = document.getElementById('videoIframe');
 
-    function openVideoModal(videoId) {
+    function useNextImageFallback(image) {
+        const fallbacks = JSON.parse(image.dataset.fallbacks || '[]');
+        const index = Number(image.dataset.fallbackIndex || 0);
+
+        if (index >= fallbacks.length) {
+            image.onerror = null;
+            return;
+        }
+
+        image.dataset.fallbackIndex = String(index + 1);
+        image.src = fallbacks[index];
+    }
+
+    function openVideoModal(videoId, title) {
         
         const embedUrl = `https://www.youtube.com/embed/${videoId}?autoplay=1&controls=1&modestbranding=1&rel=0`;
         iframe.src = embedUrl;
+        iframe.title = title;
+        document.getElementById('videoModalTitle').textContent = title;
         
         
         modal.classList.add('active');

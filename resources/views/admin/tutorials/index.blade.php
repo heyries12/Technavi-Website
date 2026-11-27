@@ -73,7 +73,7 @@
                 <!-- Thumbnail -->
                 <div class="relative h-48 bg-slate-900 overflow-hidden">
                     @if($tutorial->thumbnail_path)
-                        <img src="{{ Storage::url($tutorial->thumbnail_path) }}" 
+                                    <img src="{{ $tutorial->thumbnail_url ?: asset('images/tutorial-fallback.png') }}"
                              alt="{{ $tutorial->title }}" 
                              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                     @elseif($tutorial->video_id)

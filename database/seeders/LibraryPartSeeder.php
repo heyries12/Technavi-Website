@@ -30,7 +30,7 @@ class LibraryPartSeeder extends Seeder
             [
                 'name' => 'Motherboard',
                 'category' => 'CORE COMPONENTS',
-                'image_path' => '/images/components/motherboard.png',
+                'image_path' => '/images/components/monitor.png',
                 'description' => 'The motherboard is the main printed circuit board (PCB) that acts as the backbone of the computer. It provides the electrical connections by which the other components of the system communicate. It houses the CPU socket, RAM slots, and various connectors for drives and peripherals.',
                 'specifications' => json_encode([
                     'function' => 'Connects and distributes power to the CPU, RAM, storage, and other hardware, ensuring they communicate synchronously.',
@@ -78,7 +78,7 @@ class LibraryPartSeeder extends Seeder
             [
                 'name' => 'Monitor (Display)',
                 'category' => 'PERIPHERAL DEVICES',
-                'image_path' => '/images/components/motherboard.png',
+                'image_path' => '/images/components/keyboard.png',
                 'description' => 'The monitor is the primary output device that displays visual information from the computer. Modern monitors come in various sizes and resolutions, from Full HD to 4K and beyond.',
                 'specifications' => json_encode([
                     'function' => 'Displays visual output from the computer, including text, images, videos, and applications.',
@@ -89,7 +89,7 @@ class LibraryPartSeeder extends Seeder
             [
                 'name' => 'Keyboard',
                 'category' => 'PERIPHERAL DEVICES',
-                'image_path' => '/images/components/motherboard.png',
+                'image_path' => '/images/components/mouse.png',
                 'description' => 'The keyboard is the primary input device for typing and controlling the computer. It allows users to enter text, commands, and shortcuts efficiently.',
                 'specifications' => json_encode([
                     'function' => 'Enables text input, command execution, and navigation through keyboard shortcuts.',
@@ -100,7 +100,7 @@ class LibraryPartSeeder extends Seeder
             [
                 'name' => 'Mouse (Pointing Device)',
                 'category' => 'PERIPHERAL DEVICES',
-                'image_path' => '/images/components/motherboard.png',
+                'image_path' => '/images/components/speaker.png',
                 'description' => 'The mouse is a pointing device that allows users to interact with graphical user interfaces. It provides precise cursor control and enables clicking, dragging, and scrolling.',
                 'specifications' => json_encode([
                     'function' => 'Provides cursor control and interaction with graphical elements on screen.',
@@ -111,7 +111,7 @@ class LibraryPartSeeder extends Seeder
             [
                 'name' => 'Speaker (Audio Output)',
                 'category' => 'PERIPHERAL DEVICES',
-                'image_path' => '/images/components/motherboard.png',
+                'image_path' => '/images/components/usb-flash-drive.png',
                 'description' => 'Speakers are audio output devices that convert electrical signals into sound waves. They enable users to hear music, videos, games, and system notifications.',
                 'specifications' => json_encode([
                     'function' => 'Outputs audio from the computer, including music, videos, and sound effects.',

@@ -151,7 +151,7 @@
                 </label>
                 @if($tutorial->thumbnail_path)
                     <div class="mb-3">
-                        <img src="{{ Storage::url($tutorial->thumbnail_path) }}" 
+                            <img src="{{ $tutorial->thumbnail_url ?: asset('images/tutorial-fallback.png') }}"
                              alt="{{ $tutorial->title }}" 
                              class="w-48 h-auto rounded-lg border-2 border-slate-700">
                         <p class="text-sm text-gray-400 mt-2">Current thumbnail</p>

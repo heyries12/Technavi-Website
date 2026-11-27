@@ -64,15 +64,20 @@ class LibraryPart extends Model
      */
     public function getImageUrlAttribute(): string
     {
-        if (! $this->image_path) {
-            return asset('images/components/'.Str::slug($this->name).'.png');
+        if ($this->image_path && Str::startsWith($this->image_path, ['/images/', 'images/'])) {
+            $relativePath = ltrim($this->image_path, '/');
+            $absolutePath = public_path($relativePath);
+
+            if (is_file($absolutePath) && filesize($absolutePath) > 0) {
+                return asset($relativePath);
+            }
         }
 
-        if (Str::startsWith($this->image_path, ['/images/', 'images/'])) {
-            return asset(ltrim($this->image_path, '/'));
+        if ($this->image_path && Storage::disk('public')->exists($this->image_path)) {
+            return Storage::disk('public')->url($this->image_path);
         }
 
-        return Storage::disk('public')->url($this->image_path);
+        return asset('images/components/component-fallback.png');
     }
 
     /**

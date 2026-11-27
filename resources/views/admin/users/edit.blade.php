@@ -131,10 +131,10 @@
                 <label for="avatar" class="block text-sm font-medium text-gray-300 mb-2">
                     Avatar
                 </label>
-                @if($user->avatar_path)
+                @if($user->profile_image_url)
                     <div class="mb-3 flex items-center gap-4">
-                        <img src="{{ Storage::url($user->avatar_path) }}" 
-                             alt="{{ $user->name }}" 
+                        <img src="{{ $user->profile_image_url }}"
+                             alt="{{ $user->name }} profile picture"
                              class="w-20 h-20 rounded-full object-cover border-2 border-slate-700">
                         <div class="text-sm text-gray-400">Current avatar</div>
                     </div>
