@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rules\Password as PasswordRule;
 
 class SettingsController extends Controller
 {
@@ -35,10 +36,9 @@ class SettingsController extends Controller
         $rules = [
             'name' => 'required|string|max:255',
             'email' => 'required|email|max:255|unique:users,email,' . $user->id,
-            'password' => 'nullable|string|min:8|confirmed',
+            'password' => ['nullable', 'confirmed', PasswordRule::defaults()],
             'profession' => 'nullable|string|max:255',
             'location' => 'nullable|string|max:255',
-            'role' => 'nullable|string|max:255',
             'age' => 'nullable|integer|min:13|max:120',
             'about' => 'nullable|string|max:1000',
             'expertise' => 'nullable|string|max:500',
@@ -56,27 +56,16 @@ class SettingsController extends Controller
         $updateData = [
             'name' => $request->name,
             'email' => $request->email,
+            'profession' => $request->input('profession'),
+            'phone' => $request->input('location'),
+            'age' => $request->input('age'),
+            'bio' => $request->input('about'),
+            'expertise' => $request->input('expertise'),
         ];
-
-        // Add bio (about me)
-        if ($request->filled('about')) {
-            $updateData['bio'] = $request->about;
-        }
 
         // Update password if provided
         if ($request->filled('password')) {
             $updateData['password'] = Hash::make($request->password);
-        }
-
-        // Store additional profile fields in a JSON column or separate fields
-        // For now, we'll update the role field with the role/specialization
-        if ($request->filled('role')) {
-            $updateData['role'] = $request->role;
-        }
-
-        // Store phone field with location (repurposing existing field)
-        if ($request->filled('location')) {
-            $updateData['phone'] = $request->location;
         }
 
         try {
@@ -106,7 +95,6 @@ class SettingsController extends Controller
             'name' => 'required|string|max:255',
             'profession' => 'nullable|string|max:255',
             'location' => 'nullable|string|max:255',
-            'role' => 'nullable|string|max:255',
             'age' => 'nullable|integer|min:13|max:120',
             'description' => 'nullable|string|max:1000',
             'expertise' => 'nullable|string|max:500',
@@ -124,37 +112,12 @@ class SettingsController extends Controller
         // Prepare update data
         $updateData = [
             'name' => $request->name,
+            'profession' => $request->input('profession'),
+            'phone' => $request->input('location'),
+            'age' => $request->input('age'),
+            'bio' => $request->input('description'),
+            'expertise' => $request->input('expertise'),
         ];
-
-        // Add bio (about me/description)
-        if ($request->filled('description')) {
-            $updateData['bio'] = $request->description;
-        }
-
-        // Store role/specialization
-        if ($request->filled('role')) {
-            $updateData['role'] = $request->role;
-        }
-
-        // Store location in phone field
-        if ($request->filled('location')) {
-            $updateData['phone'] = $request->location;
-        }
-
-        // Store profession (if you have this column, otherwise store in a JSON field)
-        if ($request->filled('profession')) {
-            $updateData['profession'] = $request->profession;
-        }
-
-        // Store age
-        if ($request->filled('age')) {
-            $updateData['age'] = $request->age;
-        }
-
-        // Store expertise
-        if ($request->filled('expertise')) {
-            $updateData['expertise'] = $request->expertise;
-        }
 
         // Handle profile picture upload
         if ($request->hasFile('profile_picture')) {
