@@ -90,6 +90,14 @@ class MediaAssetsTest extends TestCase
 
         $this->get('/tutorial')
             ->assertOk()
-            ->assertSee('useNextImageFallback', escape: false);
+            ->assertSee('useNextImageFallback', escape: false)
+            ->assertSee('CORE COMPONENTS');
+
+        $tutorial = Tutorial::query()->published()->firstOrFail();
+
+        $this->get(route('tutorial.show', $tutorial->slug))
+            ->assertOk()
+            ->assertSee($tutorial->title)
+            ->assertSee('Module notes');
     }
 }

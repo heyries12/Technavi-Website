@@ -19,36 +19,30 @@ class TutorialController extends Controller
             ->orderBy('published_at', 'desc')
             ->get();
         
-        // Hardcode categories to match admin panel dropdown
-        $categories = [
-            'Hardware',
-            'Software',
-            'Networking',
-            'Troubleshooting',
-            'Assembly',
-            'Maintenance',
-        ];
-        
-        // Transform tutorials to match the expected format for the view
-        // Assign sections dynamically: first half to section 1, second half to section 2
-        $totalTutorials = $tutorials->count();
-        $section1Count = ceil($totalTutorials / 2);
-        
-        $videos = $tutorials->values()->map(function ($tutorial, $index) use ($section1Count) {
+        $categories = $tutorials
+            ->pluck('category')
+            ->filter()
+            ->unique()
+            ->sort()
+            ->values()
+            ->toArray();
+
+        $videos = $tutorials->values()->map(function ($tutorial) {
             return [
                 'id' => $tutorial->video_id,
+                'url' => route('tutorial.show', $tutorial->slug),
                 'title' => $tutorial->title,
                 'description' => $tutorial->description,
-                'category' => $tutorial->category, // Keep original case from database
+                'category' => $tutorial->category,
                 'difficulty_level' => $tutorial->difficulty_level,
                 'duration' => $tutorial->formatted_duration,
+                'views' => $tutorial->view_count,
                 'thumbnail' => $tutorial->thumbnail_url
                     ?: "https://img.youtube.com/vi/{$tutorial->video_id}/maxresdefault.jpg",
                 'thumbnail_fallbacks' => [
                     "https://img.youtube.com/vi/{$tutorial->video_id}/hqdefault.jpg",
                     asset('images/tutorial-fallback.png'),
                 ],
-                'section' => ($index < $section1Count) ? 1 : 2,
             ];
         })->values()->toArray();
 
