@@ -45,6 +45,28 @@ class MediaAssetsTest extends TestCase
         $this->assertStringEndsWith('/images/components/component-fallback.png', $part->image_url);
     }
 
+    public function test_peripheral_titles_use_the_matching_artwork(): void
+    {
+        config()->set('services.admin.email', 'media-admin@example.test');
+        config()->set('services.admin.password', 'MediaAdmin1!');
+        $this->seed(DatabaseSeeder::class);
+
+        $expected = [
+            'Monitor (Display)' => '/images/components/monitor.png',
+            'Keyboard' => '/images/components/keyboard.png',
+            'Mouse (Pointing Device)' => '/images/components/mouse.png',
+            'Speaker (Audio Output)' => '/images/components/speaker.png',
+            'USB Flash Drive' => '/images/components/usb-flash-drive.png',
+        ];
+
+        foreach ($expected as $name => $imagePath) {
+            $this->assertDatabaseHas('library_parts', [
+                'name' => $name,
+                'image_path' => $imagePath,
+            ]);
+        }
+    }
+
     public function test_public_tutorial_thumbnail_paths_are_resolved_directly(): void
     {
         $tutorial = new Tutorial([

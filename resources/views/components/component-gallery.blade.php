@@ -82,7 +82,7 @@
                                      :alt="item.name"
                                      width="1024"
                                      height="575"
-                                     loading="lazy"
+                                     loading="eager"
                                      decoding="async"
                                      x-on:error="$el.onerror = null; $el.src = fallback">
                             </span>
